@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blip × L'Oréal — Personal Shopper de IA & Central do Seller no WhatsApp</title>
+<title>Blip × L'Oréal — Personal Shopper de IA no varejo indireto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blip:#0096FA;--blip-bright:#1FB6FF;--blip-deep:#0A4DE0;--blip-ink:#06204A;
+  --blip:#0096FA;--blip-bright:#1FB6FF;--blip-deep:#0C4EC0;--blip-deepest:#072F73;--blip-soft:#C5D9FB;--blip-ink:#06204A;
   --lo:#7FA8DC;--lo-bright:#E9F1FC;--lo-soft:#CFE0F5;--lo-noir:#0A1B36;
   --black:#05070F;--black-2:#0B0F1C;--panel:#10162A;--panel-2:#161D34;
   --line:rgba(255,255,255,.09);--white:#FFFFFF;--mut:#9AA6C4;--mut-2:#6C7795;
@@ -115,20 +115,25 @@ nav.scrolled{border-bottom:1px solid var(--line);background:rgba(5,7,15,.9)}
 .award p{font-size:13.5px;color:var(--mut);font-weight:300}
 
 /* SUCCESS CASES */
-.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
-@media(max-width:900px){.cases{grid-template-columns:1fr}}
-.case{border:1px solid var(--line);border-radius:22px;padding:32px 30px;background:linear-gradient(165deg,var(--panel),var(--black-2));transition:.35s;position:relative;overflow:hidden}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px}
+@media(max-width:1080px){.cases{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cases{grid-template-columns:1fr}}
+.case{border:1px solid var(--line);border-radius:20px;padding:26px 22px;background:linear-gradient(165deg,var(--panel),var(--black-2));transition:.35s;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .case::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blip),var(--blip-bright))}
 .case:hover{border-color:var(--blip);transform:translateY(-4px)}
-.case .cli{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blip-bright)}
-.case .seg{font-size:12px;font-weight:300;color:var(--mut-2);margin-top:2px}
-.case .big{font-size:clamp(40px,5vw,54px);font-weight:800;letter-spacing:-.04em;margin:18px 0 2px;background:linear-gradient(120deg,#fff,var(--blip-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.case .bigl{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:16px}
-.case .mrow{display:flex;gap:22px;padding:14px 0;border-top:1px solid var(--line);margin-bottom:14px}
-.case .mrow .m .mv{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--blip-bright)}
-.case .mrow .m .ml{font-size:11px;color:var(--mut);font-weight:300;margin-top:2px}
-.case .cd{font-size:13.5px;color:var(--mut);font-weight:300;line-height:1.5}
-.case .csrc{font-size:11px;color:var(--mut-2);font-weight:300;margin-top:16px;font-style:italic}
+.case .cli{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blip-bright)}
+.case .seg{font-size:11.5px;font-weight:300;color:var(--mut-2);margin-top:2px}
+.case .big{font-size:clamp(34px,3.4vw,44px);font-weight:800;letter-spacing:-.04em;margin:16px 0 2px;line-height:1;background:linear-gradient(120deg,#fff,var(--blip-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.case .bigl{font-size:12.5px;font-weight:600;color:#fff;margin-bottom:14px;line-height:1.3}
+.case .mrow{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--line);margin-bottom:12px}
+.case .mrow .m .mv{font-size:16.5px;font-weight:800;letter-spacing:-.02em;color:var(--blip-bright)}
+.case .mrow .m .ml{font-size:10.5px;color:var(--mut);font-weight:300;margin-top:2px;line-height:1.3}
+.case .cd{font-size:12.5px;color:var(--mut);font-weight:300;line-height:1.5}
+.case .test{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:auto;background:rgba(0,150,250,.12);border:1px solid rgba(0,150,250,.42);color:#7fd4ff;font-size:12px;font-weight:600;padding:10px 12px;border-radius:9px;transition:.25s;text-decoration:none}
+.case .csrc{font-size:10.5px;color:var(--mut-2);font-weight:300;margin:12px 0 16px;font-style:italic}
+.case .test:hover{background:var(--blip);color:#fff;border-color:var(--blip)}
+.case .test .wai{width:15px;height:15px;flex-shrink:0}
+.case-foot-cta{margin-top:22px;font-size:12.5px;color:var(--mut-2);font-weight:300}
 
 /* MARKET STAT GRID (light) */
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border:1px solid #E3E9F2;border-radius:22px;overflow:hidden;background:#fff}
@@ -163,6 +168,18 @@ nav.scrolled{border-bottom:1px solid var(--line);background:rgba(5,7,15,.9)}
 .pain::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(var(--lo),var(--blip))}
 .pain h4{font-size:17px;margin-bottom:10px;font-weight:600}
 .pain p{font-size:14px;color:var(--mut);font-weight:300}
+
+/* SPLIT-2 (first-party data) */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+@media(max-width:880px){.split2{grid-template-columns:1fr}}
+.s2card{border:1px solid var(--line);border-radius:20px;padding:34px 32px;background:linear-gradient(160deg,var(--panel),var(--black-2));position:relative}
+.s2card .s2n{font-size:13px;font-weight:800;color:var(--blip-bright);letter-spacing:.1em}
+.s2card h4{font-size:20px;font-weight:600;margin:12px 0 12px;letter-spacing:-.01em}
+.s2card>p{font-size:14px;color:var(--mut);font-weight:300;line-height:1.55}
+.s2list{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:11px}
+.s2list li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--mut-2);font-weight:300}
+.s2list .ic{width:20px;height:20px;border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--blip),var(--blip-deep));margin-top:1px;position:relative}
+.s2list .ic::after{content:"";width:6px;height:6px;border-radius:2px;background:#fff;transform:rotate(45deg)}
 
 /* TWO NUMBERS / PROPOSTA */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
@@ -349,13 +366,13 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
     <div class="g-lock"><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm3 8H9V6a3 3 0 1 1 6 0v3zm-3 5.5a1.5 1.5 0 0 1 .75 2.8V19a.75.75 0 0 1-1.5 0v-1.7A1.5 1.5 0 0 1 12 14.5z"/></svg></div>
     <div class="g-kick">Documento confidencial</div>
     <h2 class="g-title">Proposta <span class="grad">Blip × L'Oréal</span></h2>
-    <p class="g-sub">Material confidencial, destinado exclusivamente à L'Oréal Produtos Profissionais. Insira a senha para visualizar.</p>
+    <p class="g-sub">Material confidencial, destinado exclusivamente à L'Oréal. Insira a senha para visualizar.</p>
     <div class="g-form">
       <input id="g-pass" class="g-input" type="password" placeholder="Digite a senha" autocomplete="off" spellcheck="false">
       <button id="g-go" class="g-btn">Entrar</button>
     </div>
     <div id="g-err" class="g-err">Senha incorreta. Tente novamente.</div>
-    <div class="g-foot">Personal Shopper de IA & Central do Seller · Venda ponta a ponta no WhatsApp</div>
+    <div class="g-foot">Personal Shopper de IA · Varejo indireto e Marketplace no WhatsApp</div>
   </div>
 </div>
 <script>
@@ -386,10 +403,10 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
       <a href="#oportunidade">Oportunidade</a>
       <a href="#proposta">Proposta</a>
       <a href="#consumidor">Personal Shopper</a>
-      <a href="#seller">Central do Seller</a>
+      <a href="#dados">Dados first-party</a>
       <a href="#growth">Growth</a>
     </div>
-    <span class="nav-tag">Produtos Profissionais</span>
+    <span class="nav-tag">Varejo Indireto</span>
   </div>
 </nav>
 
@@ -398,14 +415,14 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
   <div class="hero-bg"><div class="mesh m1"></div><div class="mesh m2"></div><div class="mesh m3"></div><div class="grid-overlay"></div></div>
   <div class="wrap hero-in">
     <div class="reveal in">
-      <div class="eyebrow gold">Venda conversacional · Jornada agêntica ponta a ponta</div>
+      <div class="eyebrow gold">Varejo indireto · Jornada agêntica ponta a ponta</div>
       <h1>L'Oréal Personal Shopper:<br>um agente para <span class="grad">cada cliente do seu cliente.</span></h1>
-      <p>Hoje o seller oficial da L'Oréal vende de forma manual — no balcão, no direct, no WhatsApp pessoal — sem escala, sem recomendação inteligente e sem recompra automática. A proposta é <strong>colocar a venda ponta a ponta dentro do WhatsApp</strong>: um agente que acolhe o consumidor, diagnostica, recomenda, faz cross e upsell e fecha o pedido com checkout. Um segundo número leva pedido e formação do seller para o mesmo canal onde ele já vive.</p>
+      <p>Hoje a ativação da L'Oréal no varejo indireto vive um paradoxo: muito clique nas campanhas, pouca conversa qualificada, e a visibilidade se perde no instante em que o consumidor clica para o varejista. A proposta é <strong>colocar um Personal Shopper de IA dentro do WhatsApp de cada loja oficial</strong> — um agente que acolhe o consumidor, diagnostica, recomenda e conduz a venda — e transformar cada conversa em dado first-party da L'Oréal. A evolução natural: um <strong>Marketplace</strong> onde um só número orquestra os varejistas parceiros.</p>
       <div class="hero-tags" style="margin-top:44px">
         <span class="htag"><span class="pip"></span> <b>WhatsApp Business API</b> oficial</span>
-        <span class="htag"><span class="pip g"></span> <b>Personal Shopper</b> · consumidor final</span>
-        <span class="htag"><b>Central do Seller</b> · Partner Shop + Access</span>
-        <span class="htag">Checkout, PIX e recompra <b>na conversa</b></span>
+        <span class="htag"><span class="pip g"></span> <b>Personal Shopper de IA</b> · consumidor final</span>
+        <span class="htag"><b>Marketplace L'Oréal</b> · orquestração de varejistas</span>
+        <span class="htag">Dados first-party <b>na conversa</b></span>
       </div>
     </div>
   </div>
@@ -454,12 +471,12 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
 </section>
 
 <!-- ================= CASES DE SUCESSO ================= -->
-<section class="section dark-sec" id="casos" style="padding-top:0">
+<section class="section dark-sec" id="casos">
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow">Casos · Vendas e jornadas agênticas no ar</div>
       <h2 class="section-title">Resultados agênticos que a Blip <b>já entrega.</b></h2>
-      <p class="lead">Não é conceito: agentes de IA da Blip já conduzem captação, venda e atendimento de ponta a ponta no WhatsApp para líderes de mercado. Alguns resultados públicos:</p>
+      <p class="lead">Não é conceito: agentes de IA da Blip já conduzem captação, venda e atendimento de ponta a ponta no WhatsApp para líderes de mercado. Alguns exemplos públicos — cada um com ambiente de teste ao vivo:</p>
     </div>
     <div class="cases reveal">
       <div class="case">
@@ -469,37 +486,53 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
         <div class="bigl">de matrículas no canal em 6 meses</div>
         <div class="mrow">
           <div class="m"><div class="mv">+49 mil</div><div class="ml">inscrições via WhatsApp</div></div>
-          <div class="m"><div class="mv">−23%</div><div class="ml">no custo de aquisição (CAC)</div></div>
+          <div class="m"><div class="mv">−23%</div><div class="ml">no CAC</div></div>
         </div>
-        <p class="cd">Jornada 100% conversacional do anúncio (Click-to-WhatsApp) à matrícula, com pagamento via PIX, conduzida por IA na plataforma Blip.</p>
-        <p class="csrc">Fonte: YDUQS + Blip, ciclo 2024–2025 (jornada Click-to-WhatsApp).</p>
+        <p class="cd">Jornada 100% conversacional do anúncio (Click-to-WhatsApp) à matrícula, com pagamento via PIX, conduzida por IA.</p>
+        <p class="csrc">Fonte: YDUQS + Blip, ciclo 2024–2025.</p>
+        <a class="test" href="https://wa.me/5521983908414" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.24.66-1.4 1.27-1.92 1.31-.5.05-1.13.07-1.83-.11a11 11 0 0 1-4.15-2.5 8.6 8.6 0 0 1-1.8-2.42c-.19-.37-.02-.57.16-.75l.55-.64c.18-.22.24-.37.36-.62.12-.24.06-.46-.03-.64l-.9-2.18c-.24-.57-.48-.49-.66-.5h-.56c-.19 0-.5.07-.76.35-.26.28-1 .98-1 2.4s1.03 2.78 1.17 2.97c.15.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.66.24-1.23.17-1.35-.07-.12-.26-.19-.55-.33Z"/></svg> Testar no WhatsApp</a>
       </div>
       <div class="case">
         <div class="cli">Mercado Pago</div>
         <div class="seg">Fintech · Venda e conversão</div>
         <div class="big">2,4x</div>
-        <div class="bigl">na taxa de conversão com agentes de IA</div>
+        <div class="bigl">na conversão com agentes de IA</div>
         <div class="mrow">
-          <div class="m"><div class="mv">−82%</div><div class="ml">de transbordo ao atendimento humano</div></div>
-          <div class="m"><div class="mv">24/7</div><div class="ml">jornada conduzida por IA</div></div>
+          <div class="m"><div class="mv">−82%</div><div class="ml">de transbordo ao humano</div></div>
+          <div class="m"><div class="mv">24/7</div><div class="ml">jornada por IA</div></div>
         </div>
-        <p class="cd">Agentes de IA conduzindo a jornada de venda de ponta a ponta e reduzindo drasticamente a dependência do atendimento humano.</p>
+        <p class="cd">Agentes de IA conduzindo a jornada de venda de ponta a ponta, com pagamento no canal via PIX, boleto ou cartão.</p>
         <p class="csrc">Fonte: Blip id / Blip, 2025.</p>
+        <a class="test" href="https://wa.me/5511988032872" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.24.66-1.4 1.27-1.92 1.31-.5.05-1.13.07-1.83-.11a11 11 0 0 1-4.15-2.5 8.6 8.6 0 0 1-1.8-2.42c-.19-.37-.02-.57.16-.75l.55-.64c.18-.22.24-.37.36-.62.12-.24.06-.46-.03-.64l-.9-2.18c-.24-.57-.48-.49-.66-.5h-.56c-.19 0-.5.07-.76.35-.26.28-1 .98-1 2.4s1.03 2.78 1.17 2.97c.15.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.66.24-1.23.17-1.35-.07-.12-.26-.19-.55-.33Z"/></svg> Testar no WhatsApp</a>
       </div>
       <div class="case">
         <div class="cli">Nespresso</div>
         <div class="seg">Bens de consumo · Venda por WhatsApp</div>
         <div class="big">57,6%</div>
-        <div class="bigl">de conversão de pagamento em compra efetivada</div>
+        <div class="bigl">de conversão de pagamento em compra</div>
         <div class="mrow">
           <div class="m"><div class="mv">72,9%</div><div class="ml">conversão no Natal 2022</div></div>
-          <div class="m"><div class="mv">63,9%</div><div class="ml">conversão na Gifting Friday 2022</div></div>
+          <div class="m"><div class="mv">63,9%</div><div class="ml">na Gifting Friday 2022</div></div>
         </div>
-        <p class="cd">Venda de cápsulas 100% automatizada no WhatsApp: catálogo de produtos, assistente virtual e notificações ativas conduzindo a compra de ponta a ponta.</p>
+        <p class="cd">Venda de cápsulas 100% automatizada no WhatsApp: catálogo, assistente virtual e notificações ativas conduzindo a compra.</p>
         <p class="csrc">Fonte: Nespresso + Blip (jbanoticias.com.br).</p>
+        <a class="test" href="https://wa.me/5511955784670" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.24.66-1.4 1.27-1.92 1.31-.5.05-1.13.07-1.83-.11a11 11 0 0 1-4.15-2.5 8.6 8.6 0 0 1-1.8-2.42c-.19-.37-.02-.57.16-.75l.55-.64c.18-.22.24-.37.36-.62.12-.24.06-.46-.03-.64l-.9-2.18c-.24-.57-.48-.49-.66-.5h-.56c-.19 0-.5.07-.76.35-.26.28-1 .98-1 2.4s1.03 2.78 1.17 2.97c.15.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.66.24-1.23.17-1.35-.07-.12-.26-.19-.55-.33Z"/></svg> Testar no WhatsApp</a>
+      </div>
+      <div class="case">
+        <div class="cli">Leroy Merlin</div>
+        <div class="seg">Varejo · Orçamento e venda por WhatsApp</div>
+        <div class="big">100%</div>
+        <div class="bigl">do orçamento resolvido no WhatsApp</div>
+        <div class="mrow">
+          <div class="m"><div class="mv">Multimodal</div><div class="ml">texto, áudio e foto</div></div>
+          <div class="m"><div class="mv">24/7</div><div class="ml">cotação por IA</div></div>
+        </div>
+        <p class="cd">OrçaFácil: a IA gera cotações de materiais a partir de listas, fotos ou áudios, com personalização (voltagem, cores, medidas) e cashback no programa de fidelidade.</p>
+        <p class="csrc">Fonte: Blog Leroy Merlin.</p>
+        <a class="test" href="https://wa.me/551140071380" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.24.66-1.4 1.27-1.92 1.31-.5.05-1.13.07-1.83-.11a11 11 0 0 1-4.15-2.5 8.6 8.6 0 0 1-1.8-2.42c-.19-.37-.02-.57.16-.75l.55-.64c.18-.22.24-.37.36-.62.12-.24.06-.46-.03-.64l-.9-2.18c-.24-.57-.48-.49-.66-.5h-.56c-.19 0-.5.07-.76.35-.26.28-1 .98-1 2.4s1.03 2.78 1.17 2.97c.15.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.66.24-1.23.17-1.35-.07-.12-.26-.19-.55-.33Z"/></svg> Testar no WhatsApp</a>
       </div>
     </div>
-    <p class="sec-foot-note reveal">O mesmo motor agêntico que já entrega esses resultados é o que conduz a venda consultiva da L'Oréal, aplicado ao contexto da Divisão de Produtos Profissionais.</p>
+    <p class="sec-foot-note reveal">Toque em <b>Testar no WhatsApp</b> para abrir cada ambiente ao vivo. Também disponibilizamos simulação com CNPJ para validar a experiência de compra ponta a ponta. É o mesmo motor agêntico que propomos para a L'Oréal no varejo indireto.</p>
   </div>
 </section>
 
@@ -521,7 +554,7 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
       <div class="stat"><div class="v">79<small>%</small></div><div class="t">Consideram o WhatsApp o canal ideal para tirar dúvidas e pedir informações</div><div class="src"><em>Panorama Mobile Time / Opinion Box, 2022</em></div></div>
     </div>
 
-    <p class="insight reveal"><b>O canal já é do consumidor.</b> A oportunidade da L'Oréal é transformar cada seller numa vitrine consultiva que vende sozinha ali dentro, sem app, sem atrito e sem depender do tempo do profissional.</p>
+    <p class="insight reveal"><b>O canal já é do consumidor.</b> A oportunidade da L'Oréal é ocupar esse espaço com um agente que recomenda, vende e — a cada conversa — devolve dado próprio para a marca, mesmo em um público que compra pelo varejo indireto.</p>
   </div>
 </section>
 
@@ -529,19 +562,19 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
 <section class="section dark-sec" id="oportunidade">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow gold">03 · A oportunidade na Divisão de Produtos Profissionais</div>
-      <h2 class="section-title">O ecossistema já existe. <span class="g">Falta escalar a venda.</span></h2>
-      <p class="lead">A L'Oréal Produtos Profissionais tem uma rede de sellers oficiais — salões, cabeleireiros e profissionais de beleza — que compram no <b style="color:#fff;font-weight:600">L'Oréal Partner Shop</b>, se formam no <b style="color:#fff;font-weight:600">L'Oréal Access</b> e revendem ao consumidor final. Mas essa revenda ao consumidor ainda é manual, sem inteligência e sem recorrência estruturada. É exatamente aí que a Blip entra.</p>
+      <div class="eyebrow gold">03 · A oportunidade no varejo indireto</div>
+      <h2 class="section-title">O tráfego chega. <span class="g">A conversa e o dado se perdem.</span></h2>
+      <p class="lead">A L'Oréal concentra <b style="color:#fff;font-weight:600">95% da estratégia digital no varejo indireto</b> — vende ao consumidor final através de lojas oficiais dentro de grandes varejistas (Época Cosméticos, Beleza na Web, Sephora e outros). Como esse público não é cliente direto da marca, três lacunas se abrem hoje na jornada do WhatsApp.</p>
     </div>
     <div class="pain-grid reveal">
-      <div class="pain"><h4>Venda manual, sem escala</h4><p>O seller responde cada cliente pessoalmente. A venda depende do tempo e da memória do profissional — e cai fora do horário comercial.</p></div>
-      <div class="pain"><h4>Recomendação limitada</h4><p>Sem diagnóstico estruturado (tipo de cabelo, rotina, histórico), a indicação varia e o cross-sell de rotina completa se perde.</p></div>
-      <div class="pain"><h4>Sem recompra automática</h4><p>Produto de consumo recorrente, mas sem régua de reabastecimento. Quando o cliente lembra, muitas vezes já comprou em outro lugar.</p></div>
-      <div class="pain"><h4>Carrinho que esfria</h4><p>A conversa começa, o cliente some e ninguém retoma. Sem reengajamento ativo, a intenção de compra evapora.</p></div>
-      <div class="pain"><h4>Dois portais fora da rotina</h4><p>Pedido (Partner Shop) e formação (Access) vivem no navegador. O seller vive no WhatsApp — e nem sempre volta ao portal.</p></div>
-      <div class="pain"><h4>Sem dado de ponta a ponta</h4><p>O que o consumidor compra, pergunta e prefere não retroalimenta a próxima recomendação nem o sortimento do seller.</p></div>
+      <div class="pain"><h4>Ativação fria e leads de baixa qualidade</h4><p>Disparos ativos para a base geram leads ruins e comprometem a saúde do número. As campanhas de Click-to-WhatsApp trazem muito clique, mas pouca conversa de fato iniciada.</p></div>
+      <div class="pain"><h4>Cegueira de dados pós-clique</h4><p>Por LGPD, a L'Oréal não tem o histórico de compra do consumidor no varejista. A visibilidade acaba no clique para o parceiro, restando apenas a receita agregada da campanha.</p></div>
+      <div class="pain"><h4>Recomendação genérica</h4><p>Sem diagnóstico e sem consultoria no meio do caminho, a jornada não personaliza, não faz cross/upsell e não constrói preferência de marca.</p></div>
+      <div class="pain"><h4>Concorrência por preço</h4><p>Competir por preço com os grandes varejistas é desvantajoso. O diferencial precisa vir da experiência — amostras, brindes e curadoria — a "pesca em mar aberto".</p></div>
+      <div class="pain"><h4>Experiência fragmentada por parceiro</h4><p>Cada varejista opera com um número dedicado e campanhas soltas de topo de funil, sem uma experiência de marca consistente entre eles.</p></div>
+      <div class="pain"><h4>Sem relacionamento nem recompra</h4><p>O que o consumidor pergunta e prefere não vira relacionamento contínuo. Sem régua ativa, a próxima compra acontece — quando acontece — em qualquer lugar.</p></div>
     </div>
-    <p class="sec-foot-note reveal">O desafio não é criar demanda do zero: é dar a cada seller da rede uma operação de venda consultiva, ativa e recorrente — no canal que o consumidor já usa e o seller já domina.</p>
+    <p class="sec-foot-note reveal">O desafio não é gerar tráfego: é converter a conversa em venda e em <b>dado first-party da L'Oréal</b>, oferecendo uma experiência que preço nenhum de varejista replica — e que, no futuro, abre caminho para o DTC.</p>
   </div>
 </section>
 
@@ -550,38 +583,38 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow">04 · A proposta</div>
-      <h2 class="section-title" style="color:#fff">Dois números. <b>Uma operação de venda</b> completa.</h2>
-      <p class="lead" style="color:var(--mut)">A arquitetura separa o que fala com o consumidor do que apoia o seller e conecta os dois numa mesma inteligência: o que o consumidor compra alimenta a recompra e o que o seller aprende no Access melhora a recomendação.</p>
+      <h2 class="section-title" style="color:#fff">Do agente por loja <b>ao Marketplace</b> da L'Oréal.</h2>
+      <p class="lead" style="color:var(--mut)">A proposta evolui em dois movimentos: começar provando o modelo um-para-um com um varejista parceiro e, com a base validada, escalar para um agente orquestrador que centraliza a experiência de marca entre os varejistas.</p>
     </div>
     <div class="duo reveal">
       <div class="dcard a">
-        <div class="tagno"><span class="n">1</span> Número · Voltado ao consumidor</div>
-        <h3>Personal Shopper de IA</h3>
-        <div class="who">O agente que vende pelo seller</div>
-        <p class="d">Um agente de IA que recebe o consumidor, entende a necessidade, recomenda a rotina certa, faz cross e upsell e fecha o pedido com pagamento — tudo dentro da conversa, atribuído ao seller oficial que originou o cliente.</p>
+        <div class="tagno"><span class="n">1</span> Agora · Prova de valor</div>
+        <h3>Personal Shopper por loja oficial</h3>
+        <div class="who">O agente que vende no WhatsApp do varejista</div>
+        <p class="d">Um Personal Shopper de IA no número de cada loja oficial: recebe o consumidor, entende a necessidade, recomenda por perfil e conduz a venda — capturando, a cada conversa, dado first-party para a L'Oréal, mesmo sem o tracking pós-clique.</p>
         <ul>
-          <li><span class="ck">✓</span><span><b>Acolhe e diagnostica</b> o consumidor (tipo de cabelo/pele, objetivo, rotina)</span></li>
-          <li><span class="ck">✓</span><span><b>Recomenda por perfil</b> com catálogo L'Oréal Professionnel, Kérastase e Redken</span></li>
-          <li><span class="ck">✓</span><span><b>Cross &amp; upsell consultivo</b> — monta rotina completa e kits</span></li>
-          <li><span class="ck">✓</span><span><b>Fecha com checkout</b> em webview, PIX e Blip Checkout, sem sair do WhatsApp</span></li>
-          <li><span class="ck">✓</span><span><b>Recompra ativa</b> pela régua de reabastecimento por consumo médio</span></li>
+          <li><span class="ck">✓</span><span><b>Acolhe e diagnostica</b> o consumidor (tipo de pele/cabelo, objetivo, rotina)</span></li>
+          <li><span class="ck">✓</span><span><b>Recomenda por perfil</b> com o catálogo da loja e curadoria de marca</span></li>
+          <li><span class="ck">✓</span><span><b>Cross &amp; upsell consultivo</b> — monta kit e rotina completa</span></li>
+          <li><span class="ck">✓</span><span><b>Conduz à compra</b> no varejista, com checkout no canal como evolução, onde o compliance permitir</span></li>
+          <li><span class="ck">✓</span><span><b>Gera dado first-party</b> e alimenta a base de conhecimento da marca</span></li>
         </ul>
       </div>
       <div class="dcard b">
-        <div class="tagno"><span class="n">2</span> Número · Voltado ao seller</div>
-        <h3>Central do Seller</h3>
-        <div class="who">Pedido e formação no mesmo canal</div>
-        <p class="d">Um segundo número que traz o ecossistema do seller para dentro do WhatsApp — embedando o L'Oréal Partner Shop (pedido e reabastecimento) e o L'Oréal Access (formação) no canal que o profissional já usa todos os dias.</p>
+        <div class="tagno"><span class="n">2</span> Evolução · Escala</div>
+        <h3>Marketplace L'Oréal</h3>
+        <div class="who">Um número, vários varejistas orquestrados</div>
+        <p class="d">Um agente orquestrador da L'Oréal em um único número: diagnostica a necessidade do consumidor, consulta os agentes dos varejistas sobre SKU e preço e apresenta a melhor oferta — centralizando a experiência de marca e o incremento de vendas.</p>
         <ul>
-          <li><span class="ck">✓</span><span><b>Partner Shop no WhatsApp</b> — recompra em 1 clique, favoritos e status de pedido</span></li>
-          <li><span class="ck">✓</span><span><b>Reabastecimento automático</b> com lembrete ativo de reposição de estoque</span></li>
-          <li><span class="ck">✓</span><span><b>L'Oréal Access na conversa</b> — trilhas, webinars e técnicas via link/webview</span></li>
-          <li><span class="ck">✓</span><span><b>Onboarding do seller</b> guiado, do cadastro à primeira venda</span></li>
-          <li><span class="ck">✓</span><span><b>Central de conhecimento</b> treinada com catálogos, políticas e guias da marca</span></li>
+          <li><span class="ck">✓</span><span><b>Orquestrador central</b> conduz o diagnóstico e a curadoria</span></li>
+          <li><span class="ck">✓</span><span><b>Consulta os agentes dos varejistas</b> sobre disponibilidade, SKU e preço</span></li>
+          <li><span class="ck">✓</span><span><b>Melhor oferta</b> apresentada ao consumidor, com comparação transparente</span></li>
+          <li><span class="ck">✓</span><span><b>Experiência de marca única</b> entre parceiros, no lugar de canais soltos</span></li>
+          <li><span class="ck">✓</span><span><b>Ponte para o DTC</b> no futuro, com a base de dados própria construída</span></li>
         </ul>
       </div>
     </div>
-    <p class="sec-foot-note reveal" style="color:var(--mut-2)">Os dois números compartilham orquestrador, memória do cliente, catálogo e guardrails de LGPD — reaproveitando a mesma base a cada nova jornada.</p>
+    <p class="sec-foot-note reveal" style="color:var(--mut-2)">Os dois movimentos compartilham orquestrador, memória do consumidor, catálogo e guardrails de LGPD. Provamos o 1:1 primeiro; o Marketplace é a evolução natural, sem reconstruir a base.</p>
   </div>
 </section>
 
@@ -591,7 +624,7 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
     <div class="reveal">
       <div class="eyebrow">05 · Personal Shopper · Consumidor final</div>
       <h2 class="section-title">Do "oi" ao pedido pago, <b>sem sair da conversa.</b></h2>
-      <p class="lead">A jornada do consumidor final, conduzida por um agente que faz o papel de um vendedor consultivo: disponível 24/7 e sempre conduzindo à venda, com a rotina certa para cada perfil.</p>
+      <p class="lead">A jornada do consumidor final na loja oficial, conduzida por um agente que faz o papel de um vendedor consultivo: disponível 24/7 e sempre conduzindo à venda, com a recomendação certa para cada perfil.</p>
     </div>
 
     <!-- UC1: Diagnóstico + recomendação -->
@@ -606,14 +639,14 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
         </ul>
         <div class="uc-kpis">
           <div class="ukpi"><div class="v b">23–70%</div><div class="l">Ganho de conversão com IA em venda online <em>(Dashly)</em></div></div>
-          <div class="ukpi"><div class="v g">24/7</div><div class="l">Atendimento consultivo sem depender do horário do seller</div></div>
+          <div class="ukpi"><div class="v g">24/7</div><div class="l">Atendimento consultivo sem depender do horário da loja</div></div>
         </div>
         <p class="uc-src">Simulação ilustrativa para fins de proposta. Fontes de mercado citadas.</p>
       </div>
       <div class="phone-wrap">
         <div>
           <div class="phone">
-            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">Personal Shopper L'Oréal<small>por Salão Studio Ana · online</small></div></div>
+            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">Personal Shopper L'Oréal<small>por Loja Oficial · online</small></div></div>
             <div class="wa-body">
               <div class="bub in">Oi! Quero cuidar do meu cabelo, mas não sei por onde começar 😅</div>
               <div class="bub out">Perfeito, vou te ajudar. Rapidinho: seu cabelo é mais…<div class="btnrow"><div class="wabtn">Liso</div><div class="wabtn">Ondulado / Cacheado</div><div class="wabtn">Com química / Loiro</div></div><div class="time">14:02</div></div>
@@ -631,13 +664,13 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
       <div class="phone-wrap">
         <div>
           <div class="phone">
-            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">Personal Shopper L'Oréal<small>por Salão Studio Ana · online</small></div></div>
+            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">Personal Shopper L'Oréal<small>por Loja Oficial · online</small></div></div>
             <div class="wa-body">
               <div class="bub out">Quer fechar só o shampoo ou levar a rotina completa? Com a máscara, o resultado dura ~3x mais entre lavagens.<div class="btnrow"><div class="wabtn gold">✨ Rotina completa (3 itens)</div><div class="wabtn">Só o shampoo</div></div><div class="time">14:05</div></div>
               <div class="bub in">Rotina completa!</div>
               <div class="bub out">Ótima escolha 💛 Seu carrinho:<div class="card"><div class="cb"><div class="t">Shampoo + Máscara + Leave-in</div><div class="p">R$ 289,00 · em até 3x</div></div></div><div class="btnrow"><div class="wabtn pix">⚡ Pagar com PIX</div><div class="wabtn">Cartão · checkout seguro</div></div><div class="time">14:05</div></div>
               <div class="bub in">Paguei no PIX ✅</div>
-              <div class="bub out">Pagamento confirmado! Pedido a caminho pelo Salão Studio Ana. Te aviso quando enviar 📦<div class="time">14:06</div></div>
+              <div class="bub out">Pagamento confirmado! Pedido a caminho pela loja oficial. Te aviso quando enviar 📦<div class="time">14:06</div></div>
             </div>
           </div>
           <p class="mock-cap">Upsell consultivo → checkout com PIX na conversa</p>
@@ -649,7 +682,7 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
           <li><span class="ic"></span><span><b>Upsell consultivo</b> — sobe de item avulso para rotina completa com argumento de valor</span></li>
           <li><span class="ic"></span><span><b>Cross-sell inteligente</b> — produtos que combinam com o que já foi recomendado</span></li>
           <li><span class="ic"></span><span><b>Checkout na conversa</b> via webview, com <b>PIX</b> e <b>Blip Checkout</b></span></li>
-          <li><span class="ic"></span><span><b>Confirmação clara</b> e atribuição da venda ao seller de origem</span></li>
+          <li><span class="ic"></span><span><b>Confirmação clara</b> e atribuição da venda à loja oficial de origem</span></li>
         </ul>
         <div class="uc-kpis">
           <div class="ukpi"><div class="v g">Ticket ↑</div><div class="l">Rotina completa eleva o ticket médio vs. item avulso</div></div>
@@ -666,7 +699,7 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
         <ul class="uc-list">
           <li><span class="ic"></span><span><b>Régua de recompra</b> por consumo médio — a mensagem certa na hora de repor</span></li>
           <li><span class="ic"></span><span><b>Recuperação de carrinho</b> — retoma quem esfriou, com o item já no ponto</span></li>
-          <li><span class="ic"></span><span><b>Notificação ativa</b> de lançamentos e ofertas para a base do seller</span></li>
+          <li><span class="ic"></span><span><b>Notificação ativa</b> de lançamentos e ofertas para a base da marca</span></li>
           <li><span class="ic"></span><span><b>Recorrência</b> que transforma venda única em relacionamento de LTV</span></li>
         </ul>
         <div class="uc-kpis">
@@ -678,7 +711,7 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
       <div class="phone-wrap">
         <div>
           <div class="phone">
-            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">Personal Shopper L'Oréal<small>por Salão Studio Ana</small></div></div>
+            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">Personal Shopper L'Oréal<small>por Loja Oficial</small></div></div>
             <div class="wa-body">
               <div class="bub in" style="align-self:center;background:transparent;color:var(--mut-2);font-size:11px">— 32 dias depois —</div>
               <div class="bub out">Oi, Marina 💛 Já faz ~5 semanas e seu shampoo deve estar acabando. Quer repor a rotina com 1 clique?<div class="btnrow"><div class="wabtn gold">🔁 Repor rotina (R$ 289)</div><div class="wabtn">Ver novidades</div></div><div class="time">10:14</div></div>
@@ -693,16 +726,226 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
   </div>
 </section>
 
-<!-- ================= CENTRAL DO SELLER ================= -->
-<section class="section light-sec" id="seller">
+<!-- ================= DADOS FIRST-PARTY ================= -->
+<section class="section dark-sec" id="dados">
   <div class="wrap">
     <div class="reveal">
-      <div class="eyebrow dark gold">06 · Central do Seller · Número dedicado</div>
-      <h2 class="section-title">Pedido e formação <b>onde o seller já vive.</b></h2>
-      <p class="lead">O segundo número traz o ecossistema do profissional para dentro do WhatsApp, reduzindo o atrito de voltar ao portal e mantendo o seller abastecido, formado e engajado com a marca.</p>
+      <div class="eyebrow">06 · De clique a dado próprio</div>
+      <h2 class="section-title">A conversa vira <b>dado first-party</b> da L'Oréal.</h2>
+      <p class="lead">As duas maiores dores do canal hoje — ativação fria e cegueira de dados pós-clique — se resolvem no mesmo lugar: no momento da conversa. O agente qualifica quem chega e captura, com consentimento, o que a marca hoje não enxerga.</p>
+    </div>
+    <div class="split2 reveal">
+      <div class="s2card">
+        <div class="s2n">01</div>
+        <h4>Conversa qualificada, número saudável</h4>
+        <p>Em vez de disparo em massa que queima a base e derruba a saúde do número, o agente recebe o clique, qualifica a intenção e só avança quem tem fit. Menos ruído, mais conversa real iniciada.</p>
+        <ul class="s2list">
+          <li><span class="ic"></span><span>Filtra e entende a intenção antes de escalar</span></li>
+          <li><span class="ic"></span><span>Protege a saúde do número com opt-in e cadência sadia</span></li>
+          <li><span class="ic"></span><span>Converte o clique de Click-to-WhatsApp em conversa de fato</span></li>
+        </ul>
+      </div>
+      <div class="s2card">
+        <div class="s2n">02</div>
+        <h4>Dado próprio, mesmo sem tracking pós-clique</h4>
+        <p>Cada conversa registra perfil, necessidade e preferência — com consentimento. A L'Oréal constrói uma base de conhecimento própria que independe do histórico de compra no varejista, e a usa para recomendar melhor a cada ciclo.</p>
+        <ul class="s2list">
+          <li><span class="ic"></span><span>Perfil e intenção capturados na jornada, respeitando a LGPD</span></li>
+          <li><span class="ic"></span><span>Base first-party que alimenta recomendação e Next Best Offer</span></li>
+          <li><span class="ic"></span><span>Insight de sortimento e demanda por região e perfil</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sec-foot-note reveal">É a virada de chave: o WhatsApp deixa de ser um canal de disparo e passa a ser a <b>máquina de dados próprios</b> da L'Oréal no varejo indireto.</p>
+  </div>
+</section>
+
+<!-- ================= BLIP STUDIO ================= -->
+<section class="section dark-sec" id="studio">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">07 · O diferencial Blip Studio</div>
+      <h2 class="section-title">O agente <b>opera os componentes nativos</b> do WhatsApp.</h2>
+      <p class="lead">O que separa uma boa conversa de uma venda é a capacidade de o agente manipular os componentes nativos do WhatsApp em tempo real: abrir menus, disparar flows, montar carrinho e conduzir o pagamento. É isso que o Blip Studio orquestra.</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat"><div class="ic">▤</div><h4>Menus &amp; botões controlados pelo agente</h4><p>O agente decide, a cada turno, <b>quais botões e listas</b> mostrar — adaptando a interface à intenção do cliente, sem menu fixo.</p></div>
+      <div class="feat"><div class="ic">⚙</div><h4>WhatsApp Flows dinâmicos</h4><p>Formulários e quizzes nativos disparados <b>no momento certo</b> — diagnóstico, coleta e configuração sem tirar o cliente da conversa.</p></div>
+      <div class="feat"><div class="ic">▦</div><h4>Carrossel &amp; catálogo nativo Meta</h4><p>Vitrine de produtos por perfil, com <b>catálogo integrado ao estoque</b> e recomendação por Next Best Offer.</p></div>
+      <div class="feat"><div class="ic">⚡</div><h4>Checkout no canal — capacidade comprovada e faseada</h4><p>Pagamento em webview (PIX, cartão e Blip Checkout) já roda em cases como Mercado Pago e Nespresso. Para a L'Oréal, entra como <b>evolução faseada</b>, onde o compliance e os contratos permitirem.</p></div>
+      <div class="feat"><div class="ic">◈</div><h4>Orquestração de múltiplos agentes</h4><p>Acolhimento, diagnóstico, vendas, upsell e pós-venda como <b>agentes especializados</b> com memória compartilhada do cliente.</p></div>
+      <div class="feat"><div class="ic">🛡</div><h4>Guardrails, LGPD &amp; segurança</h4><p>ISO 27001, DPO e conformidade LGPD. Antifraude e <b>confirmações deliberadas</b> antes de fechar qualquer pedido.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARQUITETURA ================= -->
+<section class="section dark-sec">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow gold">08 · A arquitetura do Marketplace</div>
+      <h2 class="section-title">Um <span class="g">orquestrador</span> da L'Oréal entre os varejistas.</h2>
+      <p class="lead">O consumidor fala com um único agente da L'Oréal. Ele diagnostica a necessidade, consulta os agentes dos varejistas parceiros sobre SKU, preço e disponibilidade, e devolve a melhor oferta — centralizando a experiência de marca. Uma camada compartilhada do Blip Studio (memória, base first-party e guardrails de LGPD) atravessa toda a jornada.</p>
+    </div>
+  </div>
+  <div class="arch-wrap reveal">
+    <svg viewBox="0 0 1280 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Arquitetura do Marketplace: orquestrador da L'Oréal entre varejistas">
+      <defs>
+        <linearGradient id="row" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1426"/><stop offset="1" stop-color="#0A0F1E"/></linearGradient>
+        <linearGradient id="orch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1A3A"/><stop offset="1" stop-color="#0A1226"/></linearGradient>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 Z" fill="#1FB6FF"/></marker>
+        <marker id="arW" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 Z" fill="#8FC6FF"/></marker>
+        <marker id="arD" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8 Z" fill="#5A7CA8"/></marker>
+      </defs>
+
+      <text x="40" y="38" font-size="11" font-weight="700" letter-spacing="2" fill="#6C7795" font-family="Lexend">MODELO MARKETPLACE · ORQUESTRAÇÃO DE VAREJISTAS</text>
+
+      <g font-family="Lexend">
+        <!-- CONSUMER -->
+        <rect x="40" y="250" width="250" height="184" rx="16" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.5"/>
+        <rect x="40" y="264" width="4" height="156" rx="2" fill="#0096FA"/>
+        <text x="66" y="290" font-size="10" font-weight="700" letter-spacing="1.5" fill="#1FB6FF">CONSUMIDOR</text>
+        <text x="66" y="320" font-size="15" font-weight="700" fill="#eaf4ff">Consumidor no</text>
+        <text x="66" y="340" font-size="15" font-weight="700" fill="#eaf4ff">WhatsApp</text>
+        <text x="66" y="368" font-size="10.5" font-weight="300" fill="#9fb8cc">Entra pela loja oficial</text>
+        <text x="66" y="384" font-size="10.5" font-weight="300" fill="#9fb8cc">ou por campanha de mídia</text>
+        <text x="66" y="414" font-size="9.5" font-weight="300" fill="#6C7795">1 número por parceiro hoje →</text>
+        <text x="66" y="428" font-size="9.5" font-weight="300" fill="#6C7795">1 número único no Marketplace</text>
+
+        <!-- ORCHESTRATOR -->
+        <rect x="430" y="150" width="380" height="392" rx="20" fill="url(#orch)" stroke="#1FB6FF" stroke-opacity="0.75" stroke-width="1.5"/>
+        <text x="458" y="196" font-size="10" font-weight="700" letter-spacing="1.5" fill="#1FB6FF">AGENTE ORQUESTRADOR · L'ORÉAL</text>
+        <text x="458" y="226" font-size="21" font-weight="800" fill="#ffffff" letter-spacing="-0.5">Cérebro da experiência</text>
+
+        <rect x="458" y="250" width="324" height="70" rx="12" fill="#0d1730" stroke="#0096FA" stroke-opacity="0.4"/>
+        <text x="478" y="278" font-size="12.5" font-weight="700" fill="#eaf4ff">01 · Diagnóstico da necessidade</text>
+        <text x="478" y="299" font-size="10.5" font-weight="300" fill="#9fb8cc">entende perfil, objetivo e contexto do consumidor</text>
+
+        <rect x="458" y="330" width="324" height="70" rx="12" fill="#0d1730" stroke="#0096FA" stroke-opacity="0.4"/>
+        <text x="478" y="358" font-size="12.5" font-weight="700" fill="#eaf4ff">02 · Consulta aos varejistas</text>
+        <text x="478" y="379" font-size="10.5" font-weight="300" fill="#9fb8cc">checa SKU, preço e disponibilidade em cada parceiro</text>
+
+        <rect x="458" y="410" width="324" height="70" rx="12" fill="#0d1730" stroke="#1FB6FF" stroke-opacity="0.55"/>
+        <text x="478" y="438" font-size="12.5" font-weight="700" fill="#eaf4ff">03 · Melhor oferta ao consumidor</text>
+        <text x="478" y="459" font-size="10.5" font-weight="300" fill="#9fb8cc">curadoria e comparação transparente de preço</text>
+
+        <text x="458" y="512" font-size="10" font-weight="300" fill="#6C7795">Experiência de marca única, no lugar de canais soltos por varejista</text>
+
+        <!-- RETAILER AGENTS -->
+        <g>
+          <rect x="952" y="150" width="288" height="80" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.35"/>
+          <rect x="952" y="162" width="4" height="56" rx="2" fill="#1FB6FF"/>
+          <text x="974" y="184" font-size="10" font-weight="700" letter-spacing="1" fill="#1FB6FF">AGENTE VAREJISTA</text>
+          <text x="974" y="206" font-size="14" font-weight="700" fill="#eaf4ff">Época Cosméticos</text>
+          <text x="974" y="222" font-size="9.5" font-weight="300" fill="#6C7795">SKU · preço · estoque</text>
+
+          <rect x="952" y="244" width="288" height="80" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.35"/>
+          <rect x="952" y="256" width="4" height="56" rx="2" fill="#1FB6FF"/>
+          <text x="974" y="278" font-size="10" font-weight="700" letter-spacing="1" fill="#1FB6FF">AGENTE VAREJISTA</text>
+          <text x="974" y="300" font-size="14" font-weight="700" fill="#eaf4ff">Beleza na Web</text>
+          <text x="974" y="316" font-size="9.5" font-weight="300" fill="#6C7795">SKU · preço · estoque</text>
+
+          <rect x="952" y="338" width="288" height="80" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.35"/>
+          <rect x="952" y="350" width="4" height="56" rx="2" fill="#1FB6FF"/>
+          <text x="974" y="372" font-size="10" font-weight="700" letter-spacing="1" fill="#1FB6FF">AGENTE VAREJISTA</text>
+          <text x="974" y="394" font-size="14" font-weight="700" fill="#eaf4ff">Sephora</text>
+          <text x="974" y="410" font-size="9.5" font-weight="300" fill="#6C7795">SKU · preço · estoque</text>
+
+          <rect x="952" y="432" width="288" height="70" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.22" stroke-dasharray="4 4"/>
+          <text x="974" y="464" font-size="13" font-weight="700" fill="#9fb8cc">+ N varejistas parceiros</text>
+          <text x="974" y="483" font-size="9.5" font-weight="300" fill="#6C7795">escala plugando novos agentes</text>
+        </g>
+
+        <!-- ARROWS consumer <-> orchestrator -->
+        <line x1="290" y1="316" x2="426" y2="290" stroke="#1FB6FF" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="358" y="272" font-size="10" font-weight="600" fill="#8FC6FF" text-anchor="middle">necessidade + perfil</text>
+        <line x1="426" y1="372" x2="290" y2="398" stroke="#8FC6FF" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arW)"/>
+        <text x="300" y="418" font-size="10" font-weight="600" fill="#8FC6FF">melhor oferta →</text>
+
+        <!-- ARROWS orchestrator -> retailers (query) -->
+        <line x1="814" y1="300" x2="948" y2="190" stroke="#1FB6FF" stroke-width="1.6" marker-end="url(#ar)"/>
+        <line x1="814" y1="330" x2="948" y2="284" stroke="#1FB6FF" stroke-width="1.6" marker-end="url(#ar)"/>
+        <line x1="814" y1="360" x2="948" y2="378" stroke="#1FB6FF" stroke-width="1.6" marker-end="url(#ar)"/>
+        <line x1="814" y1="390" x2="948" y2="462" stroke="#1FB6FF" stroke-width="1.4" stroke-opacity="0.6" marker-end="url(#ar)"/>
+        <text x="881" y="180" font-size="9.5" font-weight="600" fill="#8FC6FF" text-anchor="middle">consulta SKU · preço</text>
+
+        <!-- ARROWS retailers -> orchestrator (offer back), dashed -->
+        <line x1="948" y1="210" x2="816" y2="330" stroke="#5A7CA8" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arD)"/>
+        <line x1="948" y1="304" x2="816" y2="352" stroke="#5A7CA8" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arD)"/>
+        <line x1="948" y1="398" x2="816" y2="374" stroke="#5A7CA8" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arD)"/>
+        <text x="881" y="486" font-size="9" font-weight="500" fill="#5A7CA8" text-anchor="middle">disponibilidade + oferta</text>
+
+        <!-- ARROW orchestrator -> shared layer -->
+        <line x1="620" y1="542" x2="620" y2="586" stroke="#1FB6FF" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="636" y="572" font-size="10" font-weight="600" fill="#8FC6FF">captura de dado first-party</text>
+
+        <!-- SHARED LAYER -->
+        <rect x="40" y="590" width="1200" height="92" rx="16" fill="#0a1020" stroke="#14203a"/>
+        <text x="64" y="620" font-size="10" font-weight="700" letter-spacing="1.5" fill="#6C7795">CAMADA BLIP STUDIO · COMPARTILHADA</text>
+        <g font-size="11.5" font-weight="600" fill="#cfe0f5">
+          <circle cx="70" cy="650" r="3" fill="#1FB6FF"/><text x="82" y="654">Memória do consumidor</text>
+          <circle cx="300" cy="650" r="3" fill="#1FB6FF"/><text x="312" y="654">Base first-party L'Oréal</text>
+          <circle cx="540" cy="650" r="3" fill="#1FB6FF"/><text x="552" y="654">Catálogo &amp; preço</text>
+          <circle cx="740" cy="650" r="3" fill="#1FB6FF"/><text x="752" y="654">Orquestração multiagente</text>
+          <circle cx="1010" cy="650" r="3" fill="#1FB6FF"/><text x="1022" y="654">Guardrails LGPD · ISO 27001</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <p class="sec-foot-note reveal">O consumidor conversa com um só agente. A complexidade de estoque, preço e disponibilidade entre varejistas fica orquestrada por baixo — e cada interação vira dado próprio da L'Oréal.</p>
+  </div>
+</section>
+
+<!-- ================= GROWTH ================= -->
+<section class="section light-sec" id="growth" style="background:linear-gradient(180deg,#05070F,#0B0F1C);color:#fff">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow gold">09 · Alavancas de crescimento</div>
+      <h2 class="section-title" style="color:#fff">Alavancas de crescimento <span class="g">para o varejo indireto.</span></h2>
+      <p class="lead" style="color:var(--mut)">Além da venda no canal, o modelo abre alavancas que aumentam conversão, recorrência e valor de marca — e transformam o WhatsApp em ativo estratégico, não em mais um ponto de disparo.</p>
+    </div>
+    <div class="growth-grid reveal">
+      <div class="grw"><div class="gn">01</div><h4>Atribuição por loja oficial</h4><p>Cada consumidor entra vinculado ao varejista que o originou. A venda fica <b>rastreada por parceiro</b>, criando incentivo real para a loja oficial promover o canal e alimentar o modelo.</p><span class="lever">Alavanca · Engajamento dos parceiros</span></div>
+      <div class="grw"><div class="gn">02</div><h4>Sampling &amp; brindes orquestrados</h4><p>O agente oferece a <b>amostra ou brinde certo por perfil</b>, gerando trial e capturando dado. É a "pesca em mar aberto" da L'Oréal: ganhar pela experiência, não pelo preço.</p><span class="lever">Alavanca · Conquista &amp; experiência</span></div>
+      <div class="grw"><div class="gn">03</div><h4>Régua de recompra por consumo médio</h4><p>Produto recorrente pede recorrência ativa. A régua calcula quando o item acaba e <b>reabre a venda no momento certo</b> — o maior multiplicador de LTV do modelo.</p><span class="lever">Alavanca · Recorrência &amp; LTV</span></div>
+      <div class="grw"><div class="gn">04</div><h4>Next Best Offer com base first-party</h4><p>O que o consumidor pergunta e prefere retroalimenta a recomendação. A cada ciclo, a <b>oferta fica mais certeira</b> — mesmo sem o histórico de compra no varejista.</p><span class="lever">Alavanca · Conversão</span></div>
+      <div class="grw"><div class="gn">05</div><h4>Recuperação de conversa &amp; carrinho</h4><p>Notificação ativa (65% de abertura média Blip) para lançamentos, ofertas e <b>intenções que esfriam</b> — reabrindo receita que hoje simplesmente se perde.</p><span class="lever">Alavanca · Receita reativada</span></div>
+      <div class="grw"><div class="gn">06</div><h4>Ponte para o DTC</h4><p>A base de dados própria construída conversa a conversa abre caminho para o <b>relacionamento direto</b> com o consumidor no futuro, sem depender só do varejista.</p><span class="lever">Alavanca · Ativo de marca</span></div>
+    </div>
+    <p class="sec-foot-note reveal" style="color:var(--mut-2)">Priorização: começar por atribuição (01) e recorrência (03), que provam receita mais rápido, e evoluir para sampling (02) e Next Best Offer (04) conforme a base first-party amadurece.</p>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="section dark-sec">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow gold">10 · Roadmap</div>
+      <h2 class="section-title">Do piloto controlado <span class="g">ao Marketplace.</span></h2>
+      <p class="lead">Começamos provando o modelo com um varejista parceiro, com métricas de sucesso claras, e escalamos por etapas — cada fase reaproveitando a base da anterior, sem reconstruir.</p>
+    </div>
+    <div class="road reveal">
+      <div class="rd"><div class="dot">00</div><div class="c"><div class="ph">Fase 0 · Piloto controlado</div><h4>Prova de valor 1:1 com um varejista</h4><p>Personal Shopper de IA no número de uma loja oficial digital (por exemplo Época Cosméticos ou Beleza na Web): diagnóstico, recomendação e condução da venda, capturando dado first-party. <b>Métricas de sucesso definidas de saída</b> — conversa qualificada, conversão, ticket e dado gerado.</p></div></div>
+      <div class="rd"><div class="dot">01</div><div class="c"><div class="ph">Fase 1 · Expansão 1:1</div><h4>Mais lojas oficiais no mesmo motor</h4><p>Replicação para novos varejistas parceiros, com atribuição por loja de origem, régua de recompra ativa e sampling orquestrado. O mesmo agente, plugado a cada parceiro.</p></div></div>
+      <div class="rd"><div class="dot">02</div><div class="c"><div class="ph">Fase 2 · Base first-party</div><h4>Dado próprio virando vantagem</h4><p>Consolidação da base de conhecimento da L'Oréal: Next Best Offer, curadoria por perfil e insight de sortimento e demanda — tudo alimentado pelas conversas, respeitando a LGPD.</p></div></div>
+      <div class="rd"><div class="dot">03</div><div class="c"><div class="ph">Fase 3 · Marketplace</div><h4>Um número orquestrando varejistas</h4><p>Agente orquestrador da L'Oréal consultando os agentes dos parceiros sobre SKU e preço e apresentando a melhor oferta. Experiência de marca única e comparação transparente.</p></div></div>
+      <div class="rd"><div class="dot">04</div><div class="c"><div class="ph">Fase 4 · Evoluções</div><h4>Checkout, DTC e trilha Profissionais</h4><p>Checkout no canal onde o compliance permitir, ponte para o relacionamento DTC e, em paralelo, a trilha de Produtos Profissionais (Partner Shop + Access) para a rede de salões.</p></div></div>
+    </div>
+    <p class="sec-foot-note reveal">Cada fase reaproveita a base da anterior — agentes, integrações, catálogo e memória — reduzindo o esforço a cada expansão. O ponto de partida é provar a venda; o destino é uma plataforma conversacional de marca para a L'Oréal no varejo indireto.</p>
+  </div>
+</section>
+
+<!-- ================= TRILHA PROFISSIONAIS (ADICIONAL FUTURO) ================= -->
+<section class="section light-sec" id="profissionais">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow dark gold">Trilha adicional · Produtos Profissionais</div>
+      <h2 class="section-title">E, em paralelo, <b>a rede de salões.</b></h2>
+      <p class="lead">Além do varejo indireto, a mesma tecnologia atende a Divisão de Produtos Profissionais — os salões e profissionais de beleza que compram no <b style="color:#0C1220;font-weight:600">L'Oréal Partner Shop</b> e se formam no <b style="color:#0C1220;font-weight:600">L'Oréal Access</b>. Uma Central do Seller traz pedido e formação para o WhatsApp. Fica registrado como <b style="color:#0C1220;font-weight:600">frente adicional</b>, a evoluir em paralelo ao projeto principal.</p>
     </div>
 
-    <div class="uc reveal" style="margin-top:70px">
+<div class="uc reveal" style="margin-top:70px">
       <div>
         <h3 style="color:#0C1220">Partner Shop no WhatsApp<span style="color:#0A4DE0"> — pedido e reabastecimento</span></h3>
         <ul class="uc-list" style="color:#4B5568">
@@ -757,218 +1000,13 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
   </div>
 </section>
 
-<!-- ================= BLIP STUDIO ================= -->
-<section class="section dark-sec" id="studio">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">07 · O diferencial Blip Studio</div>
-      <h2 class="section-title">O agente <b>opera os componentes nativos</b> do WhatsApp.</h2>
-      <p class="lead">O que separa uma boa conversa de uma venda é a capacidade de o agente manipular os componentes nativos do WhatsApp em tempo real: abrir menus, disparar flows, montar carrinho e conduzir o pagamento. É isso que o Blip Studio orquestra.</p>
-    </div>
-    <div class="feat-grid reveal">
-      <div class="feat"><div class="ic">▤</div><h4>Menus &amp; botões controlados pelo agente</h4><p>O agente decide, a cada turno, <b>quais botões e listas</b> mostrar — adaptando a interface à intenção do cliente, sem menu fixo.</p></div>
-      <div class="feat"><div class="ic">⚙</div><h4>WhatsApp Flows dinâmicos</h4><p>Formulários e quizzes nativos disparados <b>no momento certo</b> — diagnóstico, coleta e configuração sem tirar o cliente da conversa.</p></div>
-      <div class="feat"><div class="ic">▦</div><h4>Carrossel &amp; catálogo nativo Meta</h4><p>Vitrine de produtos por perfil, com <b>catálogo integrado ao estoque</b> e recomendação por Next Best Offer.</p></div>
-      <div class="feat"><div class="ic">⚡</div><h4>Checkout, PIX &amp; Blip Checkout</h4><p>Pagamento <b>em webview dentro do WhatsApp</b> — PIX copia-e-cola, cartão e Blip Checkout, com confirmação clara antifraude.</p></div>
-      <div class="feat"><div class="ic">◈</div><h4>Orquestração de múltiplos agentes</h4><p>Acolhimento, diagnóstico, vendas, upsell e pós-venda como <b>agentes especializados</b> com memória compartilhada do cliente.</p></div>
-      <div class="feat"><div class="ic">🛡</div><h4>Guardrails, LGPD &amp; segurança</h4><p>ISO 27001, DPO e conformidade LGPD. Antifraude e <b>confirmações deliberadas</b> antes de fechar qualquer pedido.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ARQUITETURA ================= -->
-<section class="section dark-sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow gold">08 · A arquitetura agêntica</div>
-      <h2 class="section-title">A venda, <span class="g">ponta a ponta,</span> orquestrada no Studio.</h2>
-      <p class="lead">Leia da esquerda (entrada do consumidor) para a direita (pedido pago e recompra). Em cada estágio, o agente de IA acionado e os sistemas integrados. Uma camada compartilhada — orquestrador, memória, catálogo L'Oréal e guardrails de LGPD — atravessa toda a jornada.</p>
-    </div>
-  </div>
-  <div class="arch-wrap reveal">
-    <svg viewBox="0 0 1280 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Arquitetura agêntica da jornada de venda">
-      <defs>
-        <linearGradient id="row" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1426"/><stop offset="1" stop-color="#0A0F1E"/></linearGradient>
-        <linearGradient id="loBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9F1FC"/><stop offset="1" stop-color="#7FA8DC"/></linearGradient>
-        <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L6,4 L0,8 Z" fill="#1FB6FF"/></marker>
-      </defs>
-
-      <!-- stage headers -->
-      <text x="40" y="40" font-size="11" font-weight="700" letter-spacing="2" fill="#6C7795" font-family="Lexend">FLUXO DA VENDA · CONSUMIDOR FINAL →</text>
-
-      <!-- 5 columns -->
-      <!-- column template positions: x = 40, 288, 536, 784, 1032 ; width 224 -->
-      <!-- STAGE TOP CARDS (WhatsApp touchpoint) -->
-      <g font-family="Lexend">
-        <!-- col1 -->
-        <rect x="40" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.5"/>
-        <rect x="40" y="76" width="4" height="96" rx="2" fill="#0096FA"/>
-        <text x="60" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#1FB6FF">ETAPA 01</text>
-        <text x="60" y="118" font-size="14" font-weight="700" fill="#eaf4ff">Entrada</text>
-        <text x="60" y="138" font-size="10.5" font-weight="300" fill="#9fb8cc">Click-to-WhatsApp,</text>
-        <text x="60" y="153" font-size="10.5" font-weight="300" fill="#9fb8cc">QR do salão, direct</text>
-        <text x="60" y="172" font-size="9.5" font-weight="300" fill="#6C7795">lead atribuído ao seller</text>
-
-        <!-- col2 -->
-        <rect x="288" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.5"/>
-        <rect x="288" y="76" width="4" height="96" rx="2" fill="#0096FA"/>
-        <text x="308" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#1FB6FF">ETAPA 02</text>
-        <text x="308" y="118" font-size="14" font-weight="700" fill="#eaf4ff">Diagnóstico</text>
-        <text x="308" y="138" font-size="10.5" font-weight="300" fill="#9fb8cc">Quiz de perfil</text>
-        <text x="308" y="153" font-size="10.5" font-weight="300" fill="#9fb8cc">(cabelo, objetivo)</text>
-        <text x="308" y="172" font-size="9.5" font-weight="300" fill="#6C7795">WhatsApp Flow</text>
-
-        <!-- col3 -->
-        <rect x="536" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.5"/>
-        <rect x="536" y="76" width="4" height="96" rx="2" fill="#0096FA"/>
-        <text x="556" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#1FB6FF">ETAPA 03</text>
-        <text x="556" y="118" font-size="14" font-weight="700" fill="#eaf4ff">Recomendação</text>
-        <text x="556" y="138" font-size="10.5" font-weight="300" fill="#9fb8cc">Rotina + cross/upsell</text>
-        <text x="556" y="153" font-size="10.5" font-weight="300" fill="#9fb8cc">carrossel · catálogo</text>
-        <text x="556" y="172" font-size="9.5" font-weight="300" fill="#6C7795">Next Best Offer</text>
-
-        <!-- col4 -->
-        <rect x="784" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#E9F1FC" stroke-opacity="0.6"/>
-        <rect x="784" y="76" width="4" height="96" rx="2" fill="url(#loBar)"/>
-        <text x="804" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#E9F1FC">ETAPA 04</text>
-        <text x="804" y="118" font-size="14" font-weight="700" fill="#eaf2ff">Fechamento</text>
-        <text x="804" y="138" font-size="10.5" font-weight="300" fill="#cfe0f5">Checkout webview</text>
-        <text x="804" y="153" font-size="10.5" font-weight="300" fill="#cfe0f5">PIX · Blip Checkout</text>
-        <text x="804" y="172" font-size="9.5" font-weight="300" fill="#7C93B5">confirmação antifraude</text>
-
-        <!-- col5 -->
-        <rect x="1032" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#E9F1FC" stroke-opacity="0.6"/>
-        <rect x="1032" y="76" width="4" height="96" rx="2" fill="url(#loBar)"/>
-        <text x="1052" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#E9F1FC">ETAPA 05</text>
-        <text x="1052" y="118" font-size="14" font-weight="700" fill="#eaf2ff">Pós-venda</text>
-        <text x="1052" y="138" font-size="10.5" font-weight="300" fill="#cfe0f5">Status · recompra</text>
-        <text x="1052" y="153" font-size="10.5" font-weight="300" fill="#cfe0f5">régua ativa · LTV</text>
-        <text x="1052" y="172" font-size="9.5" font-weight="300" fill="#7C93B5">reengajamento</text>
-      </g>
-
-      <!-- horizontal arrows between top cards -->
-      <line x1="264" y1="124" x2="288" y2="124" stroke="#1FB6FF" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#ar)"/>
-      <line x1="512" y1="124" x2="536" y2="124" stroke="#1FB6FF" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#ar)"/>
-      <line x1="760" y1="124" x2="784" y2="124" stroke="#1FB6FF" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#ar)"/>
-      <line x1="1008" y1="124" x2="1032" y2="124" stroke="#1FB6FF" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#ar)"/>
-
-      <!-- vertical arrows to agents -->
-      <line x1="152" y1="184" x2="152" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-      <line x1="400" y1="184" x2="400" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-      <line x1="648" y1="184" x2="648" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-      <line x1="896" y1="184" x2="896" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-      <line x1="1144" y1="184" x2="1144" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-
-      <!-- AGENT ROW -->
-      <g font-family="Lexend">
-        <rect x="40" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#1FB6FF" stroke-opacity="0.4"/>
-        <circle cx="72" cy="258" r="9" fill="#0096FA"/><text x="94" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#1FB6FF">BLIP STUDIO</text><text x="94" y="264" font-size="12" font-weight="700" fill="#fff">Agente de Acolhimento</text><text x="94" y="280" font-size="9" font-weight="300" fill="#6C7795">reconhece e contextualiza</text>
-
-        <rect x="288" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#1FB6FF" stroke-opacity="0.4"/>
-        <circle cx="320" cy="258" r="9" fill="#0096FA"/><text x="342" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#1FB6FF">BLIP STUDIO</text><text x="342" y="264" font-size="12" font-weight="700" fill="#fff">Agente de Diagnóstico</text><text x="342" y="280" font-size="9" font-weight="300" fill="#6C7795">lê perfil e necessidade</text>
-
-        <rect x="536" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#1FB6FF" stroke-opacity="0.4"/>
-        <circle cx="568" cy="258" r="9" fill="#0096FA"/><text x="590" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#1FB6FF">BLIP STUDIO</text><text x="590" y="264" font-size="12" font-weight="700" fill="#fff">Vendas + Upsell</text><text x="590" y="280" font-size="9" font-weight="300" fill="#6C7795">monta rotina, eleva ticket</text>
-
-        <rect x="784" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#E9F1FC" stroke-opacity="0.45"/>
-        <circle cx="816" cy="258" r="9" fill="#7FA8DC"/><text x="838" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#E9F1FC">BLIP STUDIO</text><text x="838" y="264" font-size="12" font-weight="700" fill="#fff">Agente de Fechamento</text><text x="838" y="280" font-size="9" font-weight="300" fill="#7C93B5">checkout e antifraude</text>
-
-        <rect x="1032" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#E9F1FC" stroke-opacity="0.45"/>
-        <circle cx="1064" cy="258" r="9" fill="#7FA8DC"/><text x="1086" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#E9F1FC">BLIP STUDIO</text><text x="1086" y="264" font-size="12" font-weight="700" fill="#fff">Agente de Pós-venda</text><text x="1086" y="280" font-size="9" font-weight="300" fill="#7C93B5">recompra e reengajamento</text>
-      </g>
-
-      <!-- vertical arrows to integrations -->
-      <line x1="152" y1="304" x2="152" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-      <line x1="400" y1="304" x2="400" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-      <line x1="648" y1="304" x2="648" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-      <line x1="896" y1="304" x2="896" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-      <line x1="1144" y1="304" x2="1144" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
-
-      <!-- INTEGRATION ROW -->
-      <g font-family="Lexend">
-        <rect x="40" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
-        <rect x="56" y="345" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="70" cy="357" r="3" fill="#1FB6FF"/><text x="82" y="361" font-size="10" font-weight="500" fill="#cdd9f0">Entry points · CTWA</text>
-        <rect x="56" y="376" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="70" cy="388" r="3" fill="#1FB6FF"/><text x="82" y="392" font-size="10" font-weight="500" fill="#cdd9f0">Atribuição ao seller</text>
-
-        <rect x="288" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
-        <rect x="304" y="345" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="318" cy="357" r="3" fill="#1FB6FF"/><text x="330" y="361" font-size="10" font-weight="500" fill="#cdd9f0">WhatsApp Flows</text>
-        <rect x="304" y="376" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="318" cy="388" r="3" fill="#1FB6FF"/><text x="330" y="392" font-size="10" font-weight="500" fill="#cdd9f0">Memória do cliente</text>
-
-        <rect x="536" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
-        <rect x="552" y="345" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="566" cy="357" r="3" fill="#1FB6FF"/><text x="578" y="361" font-size="10" font-weight="500" fill="#cdd9f0">Catálogo · estoque</text>
-        <rect x="552" y="376" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="566" cy="388" r="3" fill="#1FB6FF"/><text x="578" y="392" font-size="10" font-weight="500" fill="#cdd9f0">Carrossel · listas</text>
-
-        <rect x="784" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
-        <rect x="800" y="345" width="192" height="24" rx="7" fill="rgba(127,168,220,.08)" stroke="rgba(127,168,220,.3)"/><circle cx="814" cy="357" r="3" fill="#E9F1FC"/><text x="826" y="361" font-size="10" font-weight="500" fill="#dce9fb">PIX · Blip Checkout</text>
-        <rect x="800" y="376" width="192" height="24" rx="7" fill="rgba(127,168,220,.08)" stroke="rgba(127,168,220,.3)"/><circle cx="814" cy="388" r="3" fill="#E9F1FC"/><text x="826" y="392" font-size="10" font-weight="500" fill="#dce9fb">Antifraude</text>
-
-        <rect x="1032" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
-        <rect x="1048" y="345" width="192" height="24" rx="7" fill="rgba(127,168,220,.08)" stroke="rgba(127,168,220,.3)"/><circle cx="1062" cy="357" r="3" fill="#E9F1FC"/><text x="1074" y="361" font-size="10" font-weight="500" fill="#dce9fb">Notificação ativa</text>
-        <rect x="1048" y="376" width="192" height="24" rx="7" fill="rgba(127,168,220,.08)" stroke="rgba(127,168,220,.3)"/><circle cx="1062" cy="388" r="3" fill="#E9F1FC"/><text x="1074" y="392" font-size="10" font-weight="500" fill="#dce9fb">Régua de recompra</text>
-      </g>
-
-      <!-- SHARED LAYER -->
-      <rect x="40" y="452" width="1216" height="128" rx="16" fill="#080C18" stroke="rgba(255,255,255,.08)"/>
-      <text x="64" y="484" font-size="11" font-weight="700" letter-spacing="2" fill="#6C7795" font-family="Lexend">CAMADA COMPARTILHADA · BLIP STUDIO</text>
-      <g font-family="Lexend">
-        <rect x="64" y="500" width="280" height="58" rx="11" fill="#0E1426" stroke="rgba(31,182,255,.28)"/><text x="84" y="524" font-size="12.5" font-weight="700" fill="#fff">Orquestrador de agentes</text><text x="84" y="542" font-size="9.5" font-weight="300" fill="#6C7795">roteia intenção entre os agentes de IA</text>
-
-        <rect x="360" y="500" width="280" height="58" rx="11" fill="#0E1426" stroke="rgba(31,182,255,.28)"/><text x="380" y="524" font-size="12.5" font-weight="700" fill="#fff">Memória &amp; perfil do cliente</text><text x="380" y="542" font-size="9.5" font-weight="300" fill="#6C7795">histórico, rotina e recompra</text>
-
-        <rect x="656" y="500" width="280" height="58" rx="11" fill="#0E1426" stroke="rgba(127,168,220,.3)"/><text x="676" y="524" font-size="12.5" font-weight="700" fill="#fff">Catálogo L'Oréal &amp; sellers</text><text x="676" y="542" font-size="9.5" font-weight="300" fill="#7C93B5">Professionnel · Kérastase · Redken</text>
-
-        <rect x="952" y="500" width="280" height="58" rx="11" fill="#0E1426" stroke="rgba(127,168,220,.3)"/><text x="972" y="524" font-size="12.5" font-weight="700" fill="#fff">Guardrails &amp; LGPD</text><text x="972" y="542" font-size="9.5" font-weight="300" fill="#7C93B5">ISO 27001 · DPO · antifraude</text>
-      </g>
-    </svg>
-  </div>
-</section>
-
-<!-- ================= GROWTH ================= -->
-<section class="section light-sec" id="growth" style="background:linear-gradient(180deg,#05070F,#0B0F1C);color:#fff">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow gold">09 · Alavancas de crescimento</div>
-      <h2 class="section-title" style="color:#fff">Alavancas de crescimento <span class="g">para a rede de sellers.</span></h2>
-      <p class="lead" style="color:var(--mut)">Além da jornada principal de venda, o modelo abre alavancas de crescimento que aumentam recorrência, ticket e escala em toda a rede. As seis abaixo compõem a evolução natural do projeto.</p>
-    </div>
-    <div class="growth-grid reveal">
-      <div class="grw"><div class="gn">01</div><h4>Atribuição de venda ao seller</h4><p>Cada consumidor entra vinculado ao seller que o originou (QR do salão, link, CTWA). A venda — e a comissão — ficam <b>rastreadas por seller</b>, criando incentivo real para a rede promover o canal.</p><span class="lever">Alavanca · Engajamento da rede</span></div>
-      <div class="grw"><div class="gn">02</div><h4>Vitrine white-label por seller</h4><p>O mesmo motor, personalizado por salão: nome, tom e sortimento. Cada seller sente que tem <b>sua própria loja conversacional</b> — e a L'Oréal ganha escala sem multiplicar operação.</p><span class="lever">Alavanca · Escala da rede</span></div>
-      <div class="grw"><div class="gn">03</div><h4>Régua de recompra por consumo médio</h4><p>Produto recorrente pede recorrência ativa. A régua calcula quando o item acaba e <b>reabre a venda no momento certo</b> — o maior multiplicador de LTV do modelo.</p><span class="lever">Alavanca · Recorrência &amp; LTV</span></div>
-      <div class="grw"><div class="gn">04</div><h4>Next Best Offer com dado de ponta a ponta</h4><p>O que o consumidor pergunta, compra e devolve retroalimenta a recomendação e o sortimento. A cada ciclo, a <b>oferta fica mais certeira</b> — e o cross-sell, mais natural.</p><span class="lever">Alavanca · Conversão</span></div>
-      <div class="grw"><div class="gn">05</div><h4>Ativação da base &amp; recuperação de carrinho</h4><p>Notificação ativa (65% de abertura média Blip) para lançamentos, ofertas e <b>carrinhos abandonados</b> — reabrindo receita que hoje simplesmente esfria.</p><span class="lever">Alavanca · Receita reativada</span></div>
-      <div class="grw"><div class="gn">06</div><h4>Gamificação do seller via Access</h4><p>Trilhas, selos e metas conectam formação (Access) a performance de venda. <b>Seller mais formado vende mais</b> — e o canal mede e recompensa isso.</p><span class="lever">Alavanca · Produtividade da rede</span></div>
-    </div>
-    <p class="sec-foot-note reveal" style="color:var(--mut-2)">Priorização sugerida: começar por recorrência (03) e atribuição (01) no MVP — são as alavancas que provam receita mais rápido — e evoluir para white-label (02) e gamificação (06) na expansão.</p>
-  </div>
-</section>
-
-<!-- ================= ROADMAP ================= -->
-<section class="section dark-sec" style="padding-top:0">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow gold">10 · Roadmap</div>
-      <h2 class="section-title">Da venda no ar à <span class="g">rede toda operando.</span></h2>
-      <p class="lead">MVP focado em provar a venda ponta a ponta do consumidor com um grupo de sellers. Central do Seller e alavancas de growth entram como evolução, reaproveitando a mesma base.</p>
-    </div>
-    <div class="road reveal">
-      <div class="rd"><div class="dot">01</div><div class="c"><div class="ph">Fase 1 · Destrave</div><h4>Escopo, dados e integrações</h4><p>Alinhamento com os times de produto e tecnologia da L'Oréal: catálogo, estoque, atribuição de seller, meios de pagamento (PIX / Blip Checkout) e requisitos de LGPD. Definição do número e do grupo piloto de sellers.</p></div></div>
-      <div class="rd"><div class="dot">02</div><div class="c"><div class="ph">Fase 2 · Desenho agêntico</div><h4>Jornada do Personal Shopper no Studio</h4><p>Modelagem dos agentes (Acolhimento, Diagnóstico, Vendas/Upsell, Fechamento), WhatsApp Flows do quiz de perfil, carrossel de catálogo, checkout em webview e a régua de recompra. Estado da arte da venda consultiva feita direto pela Blip.</p></div></div>
-      <div class="rd"><div class="dot">03</div><div class="c"><div class="ph">Fase 3 · Go-Live do MVP</div><h4>Venda ponta a ponta no ar</h4><p>Ativação do Personal Shopper com o grupo piloto — da entrada do consumidor ao pedido pago, com cross/upsell e atribuição ao seller. Medição de conversão, ticket e recompra como prova de valor.</p></div></div>
-      <div class="rd"><div class="dot">04</div><div class="c"><div class="ph">Fase 4 · Central do Seller</div><h4>Partner Shop + Access no WhatsApp</h4><p>Segundo número para os sellers: recompra e reabastecimento (Partner Shop) e trilhas/formação (Access) embedados na conversa, com onboarding guiado e central de conhecimento treinada com material da marca.</p></div></div>
-      <div class="rd"><div class="dot">05</div><div class="c"><div class="ph">Fase 5 · Growth &amp; escala</div><h4>White-label, gamificação e rede</h4><p>Expansão das alavancas de growth: vitrine white-label por seller, Next Best Offer com dado de ponta a ponta, gamificação via Access e escala para toda a rede de sellers oficiais.</p></div></div>
-    </div>
-    <p class="sec-foot-note reveal">Cada fase reaproveita a base da anterior — agentes, integrações, catálogo e memória — reduzindo o esforço a cada expansão. O ponto de partida é vender; o destino é uma plataforma conversacional para toda a rede L'Oréal.</p>
-  </div>
-</section>
-
 <!-- ================= FECHAMENTO ================= -->
 <section class="close-sec">
   <div class="wrap">
     <div class="reveal in">
-      <div class="eyebrow gold" style="justify-content:center">Blip × L'Oréal Produtos Profissionais</div>
+      <div class="eyebrow gold" style="justify-content:center">Blip × L'Oréal · Varejo Indireto</div>
       <h2 style="margin-top:24px">Obrigado.<br><span class="grad">Vamos construir juntos.</span></h2>
-      <p>Uma personal shopper de IA para cada seller, e o ecossistema do profissional dentro do WhatsApp — a venda consultiva da L'Oréal, ponta a ponta, direto pela Blip.</p>
+      <p>Um Personal Shopper de IA por loja oficial e um Marketplace que orquestra os varejistas — a venda consultiva da L'Oréal no varejo indireto, direto pela Blip.</p>
       <div class="close-logos">
         <span class="brand"><span class="dot"></span>blip</span>
         <span class="nav-x">×</span>
@@ -980,8 +1018,8 @@ footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margi
 
 <footer>
   <div class="wrap">
-    <div class="fl"><span class="brand"><span class="dot"></span> blip</span> <span style="color:var(--mut-2);font-weight:300">×</span> <span style="color:var(--lo-soft)">L'Oréal Produtos Profissionais</span></div>
-    <p>Proposta consultiva — Personal Shopper de IA &amp; Central do Seller · Venda ponta a ponta no WhatsApp</p>
+    <div class="fl"><span class="brand"><span class="dot"></span> blip</span> <span style="color:var(--mut-2);font-weight:300">×</span> <span style="color:var(--lo-soft)">L'Oréal · Varejo Indireto</span></div>
+    <p>Proposta consultiva — Personal Shopper de IA, dados first-party e Marketplace no varejo indireto</p>
     <p style="margin-top:6px;font-size:11.5px">Documento Blip. Estatísticas de mercado e cases com fontes citadas ao longo do material. Mockups ilustrativos para fins de proposta.</p>
   </div>
 </footer>
