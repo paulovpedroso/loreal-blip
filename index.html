@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blip × L'Oréal — Personal Shopper de IA & Central do Seller no WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blip:#0096FA;--blip-bright:#1FB6FF;--blip-deep:#0A4DE0;--blip-ink:#06204A;
+  --lo:#7FA8DC;--lo-bright:#E9F1FC;--lo-soft:#CFE0F5;--lo-noir:#0A1B36;
+  --black:#05070F;--black-2:#0B0F1C;--panel:#10162A;--panel-2:#161D34;
+  --line:rgba(255,255,255,.09);--white:#FFFFFF;--mut:#9AA6C4;--mut-2:#6C7795;
+  --ok:#1FD08A;--warn:#F5A623;--red:#FF5470;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Lexend',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+::selection{background:var(--blip);color:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--blip-bright);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--blip)}
+.eyebrow.gold{color:var(--lo-bright)}
+.eyebrow.gold::before{background:var(--lo)}
+.eyebrow.dark{color:var(--blip-deep)}
+.eyebrow.dark::before{background:var(--blip-deep)}
+.eyebrow.dark.gold{color:#0A4DE0}
+.eyebrow.dark.gold::before{background:var(--lo)}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.section{padding:130px 0;position:relative}
+.section-title{font-size:clamp(34px,5vw,62px);font-weight:700;margin:22px 0 28px;max-width:19ch}
+.section-title b{color:var(--blip-bright)}
+.section-title .g{color:var(--lo-bright)}
+.lead{font-size:clamp(17px,2vw,21px);color:var(--mut);max-width:62ch;font-weight:300}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(18px);background:rgba(5,7,15,.62);border-bottom:1px solid transparent;transition:.4s}
+nav.scrolled{border-bottom:1px solid var(--line);background:rgba(5,7,15,.9)}
+.nav-in{max-width:min(1320px,95vw);margin:0 auto;padding:15px 30px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.nav-logos{display:flex;align-items:center;gap:13px;flex-shrink:0}
+.brand{font-weight:800;font-size:23px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.brand .dot{width:11px;height:11px;border-radius:50% 50% 50% 2px;background:var(--blip);display:inline-block}
+.nav-x{color:var(--mut-2);font-weight:300;font-size:16px}
+.nav-lo{font-weight:700;font-size:16px;letter-spacing:.13em;color:var(--lo-soft);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:clamp(20px,2.4vw,34px);font-size:14px;font-weight:400;color:var(--mut);margin:0 auto;white-space:nowrap}
+.nav-links a{transition:.25s;position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--blip);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{transform:scaleX(1)}
+@media(max-width:1180px){.nav-links{display:none}}
+.nav-tag{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--lo-bright);border:1px solid rgba(127,168,220,.4);padding:8px 16px;border-radius:100px;white-space:nowrap;flex-shrink:0}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:90px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg .mesh{position:absolute;border-radius:50%;filter:blur(90px)}
+.m1{width:640px;height:640px;background:radial-gradient(circle,var(--blip-deep),transparent 70%);top:-190px;right:-130px;opacity:.65}
+.m2{width:520px;height:520px;background:radial-gradient(circle,var(--lo),transparent 70%);bottom:-170px;left:-120px;opacity:.32}
+.m3{width:380px;height:380px;background:radial-gradient(circle,var(--blip),transparent 70%);top:42%;left:32%;opacity:.22}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 75%);opacity:.5}
+.hero-in{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(42px,7.4vw,98px);font-weight:800;letter-spacing:-.045em;margin:26px 0 30px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--blip-bright),var(--blip) 42%,var(--lo-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:clamp(17px,2.2vw,22px);color:var(--mut);max-width:60ch;font-weight:300}
+.hero p strong{color:#fff;font-weight:400}
+.hero-cta-row{display:flex;gap:16px;margin-top:42px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:100px;font-weight:600;font-size:15.5px;transition:.3s;cursor:pointer;border:none;font-family:'Lexend',sans-serif}
+.btn-primary{background:var(--blip);color:#fff}
+.btn-primary:hover{background:var(--blip-bright);transform:translateY(-2px);box-shadow:0 14px 44px rgba(0,150,250,.45)}
+.btn-ghost{border:1px solid var(--line);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:var(--lo);background:rgba(127,168,220,.08)}
+.hero-tags{display:flex;gap:14px;margin-top:52px;flex-wrap:wrap}
+.htag{font-size:13px;color:var(--mut);border:1px solid var(--line);padding:8px 16px;border-radius:100px;font-weight:300;display:flex;align-items:center;gap:8px}
+.htag b{color:#fff;font-weight:600}
+.htag .pip{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.htag .pip.g{background:var(--lo-bright)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:.9s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.dark-sec{background:linear-gradient(180deg,var(--black),var(--black-2))}
+.light-sec{background:#F5F7FB;color:#0C1220}
+.light-sec .lead{color:#4B5568}
+.light-sec .section-title b{color:var(--blip-deep)}
+.light-sec .section-title .g{color:#0A4DE0}
+
+/* NUM GRID */
+.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line)}
+.num{padding:38px 26px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.num:nth-child(4n){border-right:none}
+.num .v{font-size:clamp(36px,4.4vw,54px);font-weight:800;letter-spacing:-.04em;background:linear-gradient(120deg,#fff,var(--blip-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.num .v.g{background:linear-gradient(120deg,#fff,var(--lo-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.num .l{color:var(--mut);font-size:14px;font-weight:300;margin-top:10px;max-width:26ch}
+@media(max-width:820px){.num-grid{grid-template-columns:repeat(2,1fr)}.num:nth-child(4n){border-right:1px solid var(--line)}.num:nth-child(2n){border-right:none}}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:36px}}
+.os-card{background:linear-gradient(160deg,var(--panel),var(--black-2));border:1px solid var(--line);border-radius:24px;padding:38px}
+.os-card h3{font-size:26px;margin-bottom:14px}
+.os-list{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:16px}
+.os-list li{display:flex;gap:14px;color:var(--mut);font-weight:300;font-size:15.5px;line-height:1.45}
+.os-list li b{color:#fff;font-weight:600}
+.os-list .arrow{color:var(--blip-bright);font-weight:700;flex-shrink:0}
+.video-frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.video-frame iframe{width:100%;height:100%;border:0;display:block}
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+@media(max-width:780px){.awards{grid-template-columns:1fr}}
+.award{border:1px solid var(--line);border-radius:18px;padding:28px;background:rgba(255,255,255,.02);transition:.35s}
+.award:hover{border-color:var(--lo);transform:translateY(-4px)}
+.award .meta-pill{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lo-bright);font-weight:600}
+.award h4{font-size:18px;margin:14px 0 8px;font-weight:600}
+.award p{font-size:13.5px;color:var(--mut);font-weight:300}
+
+/* SUCCESS CASES */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
+@media(max-width:900px){.cases{grid-template-columns:1fr}}
+.case{border:1px solid var(--line);border-radius:22px;padding:32px 30px;background:linear-gradient(165deg,var(--panel),var(--black-2));transition:.35s;position:relative;overflow:hidden}
+.case::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--blip),var(--blip-bright))}
+.case:hover{border-color:var(--blip);transform:translateY(-4px)}
+.case .cli{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blip-bright)}
+.case .seg{font-size:12px;font-weight:300;color:var(--mut-2);margin-top:2px}
+.case .big{font-size:clamp(40px,5vw,54px);font-weight:800;letter-spacing:-.04em;margin:18px 0 2px;background:linear-gradient(120deg,#fff,var(--blip-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.case .bigl{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:16px}
+.case .mrow{display:flex;gap:22px;padding:14px 0;border-top:1px solid var(--line);margin-bottom:14px}
+.case .mrow .m .mv{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--blip-bright)}
+.case .mrow .m .ml{font-size:11px;color:var(--mut);font-weight:300;margin-top:2px}
+.case .cd{font-size:13.5px;color:var(--mut);font-weight:300;line-height:1.5}
+.case .csrc{font-size:11px;color:var(--mut-2);font-weight:300;margin-top:16px;font-style:italic}
+
+/* MARKET STAT GRID (light) */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border:1px solid #E3E9F2;border-radius:22px;overflow:hidden;background:#fff}
+@media(max-width:880px){.stat-grid{grid-template-columns:1fr}}
+.stat{padding:38px 30px;border-right:1px solid #E3E9F2;border-bottom:1px solid #E3E9F2}
+.stat .v{font-size:clamp(36px,4vw,50px);font-weight:800;letter-spacing:-.04em;color:var(--blip-deep)}
+.stat .v small{font-size:.5em;font-weight:600;color:var(--lo)}
+.stat .t{font-size:14.5px;color:#39435A;font-weight:400;margin-top:8px}
+.stat .src{font-size:11.5px;color:#8892A5;font-weight:300;margin-top:14px}
+.stat .src em{font-style:italic}
+.insight{margin-top:44px;border-left:3px solid var(--lo);padding:6px 0 6px 26px;font-size:clamp(19px,2.4vw,26px);font-weight:300;color:#141B29;max-width:48ch;line-height:1.35}
+.insight b{font-weight:700;color:var(--blip-deep)}
+
+/* CHANNEL TABLE */
+.chan{margin-top:56px;border:1px solid #E3E9F2;border-radius:20px;overflow:hidden;background:#fff}
+.chan table{width:100%;border-collapse:collapse;font-size:14.5px}
+.chan th,.chan td{padding:16px 20px;text-align:left;border-bottom:1px solid #EDF1F8}
+.chan thead th{background:#F7F9FD;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7C879B;font-weight:700}
+.chan tbody th{font-weight:600;color:#141B29}
+.chan td{color:#4B5568;font-weight:400}
+.chan .wa{background:rgba(0,150,250,.05)}
+.chan .wa-h{color:var(--blip-deep);font-weight:800}
+.chan tbody tr:last-child td,.chan tbody tr:last-child th{border-bottom:none}
+.chan .hi{color:var(--blip-deep);font-weight:700}
+.chan-src{font-size:11.5px;color:#8892A5;font-weight:300;margin-top:14px;font-style:italic}
+@media(max-width:640px){.chan{overflow-x:auto}.chan table{min-width:520px}}
+
+/* PAIN GRID */
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+@media(max-width:880px){.pain-grid{grid-template-columns:1fr}}
+.pain{border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(160deg,var(--panel),transparent);position:relative;overflow:hidden}
+.pain::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(var(--lo),var(--blip))}
+.pain h4{font-size:17px;margin-bottom:10px;font-weight:600}
+.pain p{font-size:14px;color:var(--mut);font-weight:300}
+
+/* TWO NUMBERS / PROPOSTA */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:60px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.dcard{border:1px solid var(--line);border-radius:24px;padding:40px;background:linear-gradient(165deg,var(--panel),var(--black-2));position:relative;overflow:hidden}
+.dcard.a{border-color:rgba(0,150,250,.35)}
+.dcard.b{border-color:rgba(127,168,220,.35)}
+.dcard .tagno{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:18px;display:inline-flex;align-items:center;gap:10px}
+.dcard.a .tagno{color:var(--blip-bright)}
+.dcard.b .tagno{color:var(--lo-bright)}
+.dcard .tagno .n{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.dcard.a .tagno .n{background:linear-gradient(140deg,var(--blip),var(--blip-deep))}
+.dcard.b .tagno .n{background:linear-gradient(140deg,var(--lo-bright),var(--lo));color:var(--lo-noir)}
+.dcard h3{font-size:25px;margin-bottom:8px}
+.dcard .who{font-size:13px;font-weight:600;color:var(--mut-2);letter-spacing:.05em;text-transform:uppercase;margin-bottom:18px}
+.dcard p.d{color:var(--mut);font-weight:300;font-size:15px;line-height:1.55}
+.dcard ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:13px}
+.dcard li{display:flex;gap:11px;font-size:14.5px;color:var(--mut);font-weight:300;line-height:1.45}
+.dcard li b{color:#fff;font-weight:600}
+.dcard li .ck{flex-shrink:0;font-weight:700;margin-top:1px}
+.dcard.a li .ck{color:var(--blip-bright)}
+.dcard.b li .ck{color:var(--lo-bright)}
+
+/* USE CASE + PHONE */
+.uc{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center;margin-top:26px}
+.uc.rev{grid-template-columns:340px 1fr}
+@media(max-width:900px){.uc,.uc.rev{grid-template-columns:1fr;gap:38px}.uc .phone-wrap{order:-1}}
+.uc h3{font-size:clamp(24px,3vw,32px);margin-bottom:16px;max-width:20ch}
+.uc h3 b{color:var(--blip-bright)}
+.uc-list{list-style:none;display:flex;flex-direction:column;gap:18px;margin-top:6px}
+.uc-list li{display:flex;gap:14px;font-size:15.5px;color:var(--mut);font-weight:300;line-height:1.5}
+.uc-list li b{color:#fff;font-weight:600}
+.uc-list .ic{width:22px;height:22px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--blip),var(--blip-deep));margin-top:2px;position:relative}
+.uc-list .ic::after{content:"";width:7px;height:7px;border-radius:2px;background:#fff;transform:rotate(45deg)}
+.uc-list.g .ic{background:linear-gradient(140deg,var(--blip),var(--blip-deep))}
+.uc-kpis{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.ukpi{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(255,255,255,.02);min-width:140px}
+.ukpi .v{font-size:26px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.ukpi .v.b{color:var(--blip-bright)}
+.ukpi .v.g{color:var(--lo-bright)}
+.ukpi .l{font-size:12px;color:var(--mut);font-weight:300;margin-top:4px}
+.uc-src{font-size:11.5px;color:var(--mut-2);font-weight:300;margin-top:18px;font-style:italic}
+
+/* PHONE MOCKUP */
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:100%;max-width:330px;background:#EFE7DE;border-radius:36px;border:9px solid #141414;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.wa-top{background:#008069;padding:13px 15px;display:flex;align-items:center;gap:11px}
+.wa-back{color:#fff;font-size:18px;font-weight:300}
+.wa-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,var(--blip-bright),var(--blip-deep));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;flex-shrink:0}
+.wa-name{font-size:14.5px;font-weight:600;line-height:1.15;color:#fff}
+.wa-name small{display:block;font-size:10.5px;color:rgba(255,255,255,.82);font-weight:300}
+.wa-body{padding:16px 12px;display:flex;flex-direction:column;gap:8px;background:#EFE7DE;min-height:440px;background-image:radial-gradient(rgba(0,0,0,.025) 1px,transparent 1px);background-size:18px 18px}
+.bub{max-width:82%;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.42;font-weight:400;color:#111B21;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.bub.in{background:#FFFFFF;align-self:flex-start;border-top-left-radius:3px}
+.bub.out{background:#D9FDD3;align-self:flex-end;border-top-right-radius:3px}
+.bub b{font-weight:600}
+.bub .btnrow{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.bub .wabtn{background:#FFFFFF;border:1px solid #E4E7EA;border-radius:7px;padding:7px;text-align:center;font-size:12.5px;color:#027EB5;font-weight:500}
+.bub .wabtn.gold{color:#0A66C2;border-color:#BBD8F5;background:#EAF3FC}
+.bub .pix{background:#E7F3FF;border:1px solid #9FD0FF;color:#0A66C2;font-weight:600}
+.bub .time{font-size:9.5px;color:#667781;text-align:right;margin-top:3px}
+.bub .card{margin-top:8px;background:#FFFFFF;border:1px solid #E4E7EA;border-radius:9px;overflow:hidden}
+.bub .card .ph{height:66px;background:linear-gradient(120deg,#EBF0F5,#DCE6F0);display:flex;align-items:center;justify-content:center;font-size:22px;color:#5A6B7E}
+.bub .card .cb{padding:8px 10px}
+.bub .card .cb .t{font-size:12px;font-weight:600;color:#111B21}
+.bub .card .cb .p{font-size:12px;color:#0A66C2;font-weight:700;margin-top:2px}
+.bub .flowchip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#E7F3FF;border:1px solid #B8DCFF;border-radius:6px;padding:6px 9px;font-size:11px;color:#0A66C2;font-weight:500}
+.mock-cap{text-align:center;font-size:11.5px;color:var(--mut-2);font-weight:300;margin-top:16px;font-style:italic}
+
+/* STUDIO DIFERENCIAIS */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+@media(max-width:940px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.feat-grid{grid-template-columns:1fr}}
+.feat{border:1px solid var(--line);border-radius:18px;padding:28px;background:linear-gradient(165deg,var(--panel),var(--black-2));transition:.35s}
+.feat:hover{border-color:var(--blip);transform:translateY(-4px)}
+.feat .ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,var(--blip),var(--blip-deep));display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px}
+.feat h4{font-size:17.5px;font-weight:700;margin-bottom:9px}
+.feat p{font-size:14px;color:var(--mut);font-weight:300;line-height:1.5}
+.feat p b{color:#fff;font-weight:600}
+
+/* ARCH */
+.arch-wrap{margin-top:56px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#070B16,#0B1020);padding:40px 36px;overflow-x:auto;width:min(97vw,1640px);margin-left:50%;transform:translateX(-50%)}
+.arch-wrap.reveal{transform:translateX(-50%) translateY(30px)}
+.arch-wrap.reveal.in{transform:translateX(-50%)}
+.arch-wrap svg{display:block;width:100%;height:auto;min-width:1160px}
+
+/* GROWTH */
+.growth-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:60px}
+@media(max-width:860px){.growth-grid{grid-template-columns:1fr}}
+.grw{border:1px solid var(--line);border-radius:20px;padding:32px;background:linear-gradient(165deg,var(--panel),var(--black-2));transition:.35s;position:relative}
+.grw:hover{border-color:var(--lo)}
+.grw .gn{font-size:13px;font-weight:800;color:var(--lo);letter-spacing:.04em;margin-bottom:14px}
+.grw h4{font-size:19px;font-weight:700;margin-bottom:10px}
+.grw p{font-size:14.5px;color:var(--mut);font-weight:300;line-height:1.55}
+.grw p b{color:#fff;font-weight:600}
+.grw .lever{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:12px;font-weight:600;color:var(--lo-bright);background:rgba(127,168,220,.09);border:1px solid rgba(127,168,220,.24);border-radius:100px;padding:6px 13px}
+
+/* SIMULATOR */
+.sim{background:linear-gradient(165deg,var(--panel),var(--black-2));border:1px solid var(--line);border-radius:26px;padding:46px;margin-top:60px}
+.sim-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px}
+@media(max-width:900px){.sim-grid{grid-template-columns:1fr;gap:34px}}
+.sim h3{font-size:24px;margin-bottom:8px}
+.sim .sub{color:var(--mut);font-weight:300;font-size:14.5px;margin-bottom:28px}
+.ctrl{margin-bottom:26px}
+.ctrl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:12px}
+.ctrl label span{color:var(--blip-bright);font-weight:700}
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:10px;background:var(--panel-2);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--blip);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,150,250,.6)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--blip);cursor:pointer;border:3px solid #fff}
+.sim-out{display:flex;flex-direction:column;gap:16px}
+.out-hero{background:linear-gradient(135deg,var(--blip-deep),var(--lo));border-radius:18px;padding:30px}
+.out-hero .lbl{font-size:13px;font-weight:500;color:rgba(255,255,255,.85);letter-spacing:.04em}
+.out-hero .big{font-size:clamp(38px,5.2vw,60px);font-weight:800;letter-spacing:-.04em;margin-top:4px}
+.out-hero .sm{font-size:14px;color:rgba(255,255,255,.9);font-weight:300;margin-top:6px}
+.out-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ob{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ob .v{font-size:28px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.ob .v.g{color:var(--ok)}
+.ob .l{font-size:12.5px;color:var(--mut);font-weight:300;margin-top:5px}
+.sim-note{font-size:11.5px;color:var(--mut-2);font-weight:300;margin-top:20px;line-height:1.5}
+
+/* ROADMAP */
+.road{margin-top:64px;position:relative}
+.road::before{content:"";position:absolute;left:23px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--blip),var(--lo))}
+.rd{display:grid;grid-template-columns:48px 1fr;gap:24px;padding-bottom:42px;position:relative}
+.rd:last-child{padding-bottom:0}
+.rd .dot{width:48px;height:48px;border-radius:14px;background:linear-gradient(140deg,var(--blip),var(--blip-deep));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;z-index:2;position:relative}
+.rd:nth-child(even) .dot{background:linear-gradient(140deg,var(--lo-bright),var(--lo));color:var(--lo-noir)}
+.rd .c h4{font-size:20px;font-weight:600;margin-bottom:8px}
+.rd .c p{color:var(--mut);font-weight:300;font-size:15px;max-width:66ch}
+.rd .c .ph{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blip-bright);font-weight:600;margin-bottom:4px}
+.rd:nth-child(even) .c .ph{color:var(--lo-bright)}
+
+/* CLOSE */
+.close-sec{background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(127,168,220,.22),transparent 60%),linear-gradient(180deg,var(--black-2),var(--black));text-align:center;padding:150px 0}
+.close-sec h2{font-size:clamp(38px,6vw,78px);font-weight:800;letter-spacing:-.04em}
+.close-sec h2 .grad{background:linear-gradient(100deg,var(--blip-bright),var(--lo-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.close-sec p{color:var(--mut);font-size:19px;font-weight:300;max-width:54ch;margin:26px auto 0}
+.close-logos{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:52px;font-weight:700;font-size:22px}
+.close-logos .brand{font-size:26px}
+
+.sec-foot-note{font-size:12px;color:var(--mut-2);font-weight:300;margin-top:30px;font-style:italic}
+.light-sec .sec-foot-note{color:#8892A5}
+
+footer{padding:50px 0;border-top:1px solid var(--line);text-align:center;color:var(--mut-2);font-size:13px;font-weight:300}
+footer .fl{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:18px;font-weight:700;font-size:18px;color:#fff}
+
+/* PASSWORD GATE */
+#gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse 70% 70% at 50% 28%,#0A1B3A,#05070F 72%);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .7s cubic-bezier(.16,1,.3,1),visibility .7s}
+#gate.hide{opacity:0;visibility:hidden;pointer-events:none}
+#gate .hero-bg{z-index:0}
+.g-card{position:relative;z-index:2;width:100%;max-width:460px;text-align:center;animation:gIn 1s cubic-bezier(.16,1,.3,1)}
+@keyframes gIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.g-logos{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:42px}
+.g-lock{width:70px;height:70px;border-radius:20px;margin:0 auto 26px;background:linear-gradient(140deg,var(--lo-bright),var(--lo));display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(127,168,220,.35);position:relative}
+.g-lock svg{width:32px;height:32px;fill:var(--lo-noir)}
+.g-kick{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--lo-bright);margin-bottom:14px}
+.g-title{font-size:clamp(32px,6vw,46px);font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+.g-title .grad{background:linear-gradient(100deg,var(--blip-bright),var(--lo-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.g-sub{font-size:15.5px;color:var(--mut);font-weight:300;max-width:40ch;margin:0 auto 34px;line-height:1.5}
+.g-form{display:flex;gap:10px;max-width:400px;margin:0 auto;flex-wrap:wrap}
+.g-input{flex:1;min-width:200px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px 20px;color:#fff;font-family:'Lexend',sans-serif;font-size:15.5px;font-weight:400;outline:none;transition:.3s;text-align:center;letter-spacing:.05em}
+.g-input::placeholder{color:var(--mut-2);letter-spacing:0}
+.g-input:focus{border-color:var(--lo);background:rgba(127,168,220,.07);box-shadow:0 0 0 4px rgba(127,168,220,.12)}
+.g-btn{background:var(--lo);color:var(--lo-noir);border:none;border-radius:14px;padding:16px 30px;font-family:'Lexend',sans-serif;font-weight:700;font-size:15.5px;cursor:pointer;transition:.3s}
+.g-btn:hover{background:var(--lo-bright);transform:translateY(-2px);box-shadow:0 12px 36px rgba(127,168,220,.4)}
+.g-err{font-size:13.5px;color:#FF7A93;font-weight:400;margin-top:18px;opacity:0;transition:.3s;height:18px}
+.g-foot{margin-top:46px;font-size:12px;color:var(--mut-2);font-weight:300;letter-spacing:.04em}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-9px)}40%,60%{transform:translateX(9px)}}
+.g-card.shake{animation:shake .5s}
+</style>
+</head>
+<body>
+
+<!-- ================= GATE ================= -->
+<div id="gate">
+  <div class="hero-bg"><div class="mesh m1"></div><div class="mesh m2"></div><div class="mesh m3"></div><div class="grid-overlay"></div></div>
+  <div class="g-card">
+    <div class="g-logos">
+      <div class="brand"><span class="dot"></span>blip</div>
+      <span class="nav-x">×</span>
+      <span class="nav-lo">L'Oréal</span>
+    </div>
+    <div class="g-lock"><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm3 8H9V6a3 3 0 1 1 6 0v3zm-3 5.5a1.5 1.5 0 0 1 .75 2.8V19a.75.75 0 0 1-1.5 0v-1.7A1.5 1.5 0 0 1 12 14.5z"/></svg></div>
+    <div class="g-kick">Documento confidencial</div>
+    <h2 class="g-title">Proposta <span class="grad">Blip × L'Oréal</span></h2>
+    <p class="g-sub">Material confidencial, destinado exclusivamente à L'Oréal Produtos Profissionais. Insira a senha para visualizar.</p>
+    <div class="g-form">
+      <input id="g-pass" class="g-input" type="password" placeholder="Digite a senha" autocomplete="off" spellcheck="false">
+      <button id="g-go" class="g-btn">Entrar</button>
+    </div>
+    <div id="g-err" class="g-err">Senha incorreta. Tente novamente.</div>
+    <div class="g-foot">Personal Shopper de IA & Central do Seller · Venda ponta a ponta no WhatsApp</div>
+  </div>
+</div>
+<script>
+(function(){
+  var expected=atob('bG9yZWFsYmxpcDIwMjY=');
+  var gate=document.getElementById('gate'),inp=document.getElementById('g-pass'),btn=document.getElementById('g-go'),err=document.getElementById('g-err'),card=gate.querySelector('.g-card');
+  function unlock(){gate.classList.add('hide');document.body.style.overflow='';try{sessionStorage.setItem('lo_ok','1')}catch(e){}setTimeout(function(){gate&&gate.remove()},800);}
+  try{if(sessionStorage.getItem('lo_ok')==='1'){gate.remove();return;}}catch(e){}
+  document.body.style.overflow='hidden';
+  setTimeout(function(){inp&&inp.focus()},250);
+  function attempt(){if(inp.value===expected){unlock();}else{err.style.opacity='1';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');inp.value='';inp.focus();}}
+  btn.addEventListener('click',attempt);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')attempt();});
+  inp.addEventListener('input',function(){err.style.opacity='0'});
+})();
+</script>
+
+<!-- ================= NAV ================= -->
+<nav id="nav">
+  <div class="nav-in">
+    <div class="nav-logos">
+      <div class="brand"><span class="dot"></span>blip</div>
+      <span class="nav-x">×</span>
+      <span class="nav-lo">L'Oréal</span>
+    </div>
+    <div class="nav-links">
+      <a href="#casos">Casos</a>
+      <a href="#oportunidade">Oportunidade</a>
+      <a href="#proposta">Proposta</a>
+      <a href="#consumidor">Personal Shopper</a>
+      <a href="#seller">Central do Seller</a>
+      <a href="#growth">Growth</a>
+    </div>
+    <span class="nav-tag">Produtos Profissionais</span>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-bg"><div class="mesh m1"></div><div class="mesh m2"></div><div class="mesh m3"></div><div class="grid-overlay"></div></div>
+  <div class="wrap hero-in">
+    <div class="reveal in">
+      <div class="eyebrow gold">Venda conversacional · Jornada agêntica ponta a ponta</div>
+      <h1>Uma personal shopper de IA<br>para cada <span class="grad">seller L'Oréal.</span></h1>
+      <p>Hoje o seller oficial da L'Oréal vende de forma manual — no balcão, no direct, no WhatsApp pessoal — sem escala, sem recomendação inteligente e sem recompra automática. A proposta é <strong>colocar a venda ponta a ponta dentro do WhatsApp</strong>: um agente que acolhe o consumidor, diagnostica, recomenda, faz cross e upsell e fecha o pedido com checkout. Um segundo número leva pedido e formação do seller para o mesmo canal onde ele já vive.</p>
+      <div class="hero-tags" style="margin-top:44px">
+        <span class="htag"><span class="pip"></span> <b>WhatsApp Business API</b> oficial</span>
+        <span class="htag"><span class="pip g"></span> <b>Personal Shopper</b> · consumidor final</span>
+        <span class="htag"><b>Central do Seller</b> · Partner Shop + Access</span>
+        <span class="htag">Checkout, PIX e recompra <b>na conversa</b></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= BLIP INTRO ================= -->
+<section class="section dark-sec" id="blip">
+  <div class="wrap">
+    <div class="split reveal">
+      <div>
+        <div class="eyebrow">01 · Quem é a Blip</div>
+        <h2 class="section-title" style="margin-bottom:18px">A plataforma que transforma <b>conversas em resultado.</b></h2>
+        <p style="color:var(--mut);font-weight:300;font-size:15.5px">Parceira oficial Meta, a Blip conecta empresas e pessoas por inteligência conversacional — orquestrando agentes de IA que atendem, recomendam e vendem em escala:</p>
+        <ul class="os-list">
+          <li><span class="arrow">→</span><span><b>Marketing inteligente</b> que impulsiona conversão em canais como o WhatsApp</span></li>
+          <li><span class="arrow">→</span><span><b>Transações sem atrito</b>, do catálogo ao pagamento, dentro da conversa</span></li>
+          <li><span class="arrow">→</span><span><b>Crescimento contínuo</b> por relacionamento ativo e recompra automatizada</span></li>
+        </ul>
+      </div>
+      <div class="video-frame"><iframe src="https://www.youtube.com/embed/CGHqDYn-Oq4" title="Conheça a Blip" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    </div>
+
+    <div class="reveal" style="margin-top:80px">
+      <div class="eyebrow">A Blip em números</div>
+      <div class="num-grid">
+        <div class="num"><div class="v">US$ 230M</div><div class="l">Captados em investimento — Warburg Pincus, SoftBank, Microsoft e Accel</div></div>
+        <div class="num"><div class="v">+4 mil</div><div class="l">Clientes ativos no Brasil e na América Latina</div></div>
+        <div class="num"><div class="v">+35</div><div class="l">Países onde a Blip atua hoje</div></div>
+        <div class="num"><div class="v">240</div><div class="l">Das 500 maiores empresas do Brasil operam com a Blip</div></div>
+        <div class="num"><div class="v g">+1 bi</div><div class="l">Clientes atendidos na plataforma em 2025</div></div>
+        <div class="num"><div class="v g">+15 bi</div><div class="l">Interações processadas em 102 países</div></div>
+        <div class="num"><div class="v">Studio</div><div class="l">Orquestração de agentes conversacionais de IA</div></div>
+        <div class="num"><div class="v">+20 anos</div><div class="l">Pioneiros no conceito de Contato Inteligente</div></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:80px">
+      <div class="eyebrow gold">Reconhecimentos Meta</div>
+      <div class="awards">
+        <div class="award"><div class="meta-pill">Use Case Maker · 2024</div><h4>Best-in-class</h4><p>Reconhecimento como uma das melhores soluções conversacionais em seu setor.</p></div>
+        <div class="award"><div class="meta-pill">Click to WhatsApp</div><h4>Most Relevant Player</h4><p>Parceira Meta de maior relevância em campanhas Click-to-WhatsApp.</p></div>
+        <div class="award"><div class="meta-pill">2023 &amp; 2024</div><h4>Revenue Growth Spotlight</h4><p>Destaque pelo crescimento de receita gerado aos parceiros via WhatsApp.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASES DE SUCESSO ================= -->
+<section class="section dark-sec" id="casos" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Casos · Vendas e jornadas agênticas no ar</div>
+      <h2 class="section-title">Resultados agênticos que a Blip <b>já entrega.</b></h2>
+      <p class="lead">Não é conceito: agentes de IA da Blip já conduzem captação, venda e atendimento de ponta a ponta no WhatsApp para líderes de mercado. Alguns resultados públicos:</p>
+    </div>
+    <div class="cases reveal">
+      <div class="case">
+        <div class="cli">YDUQS · Estácio</div>
+        <div class="seg">Educação · Captação de matrículas</div>
+        <div class="big">+85%</div>
+        <div class="bigl">de matrículas no canal em 6 meses</div>
+        <div class="mrow">
+          <div class="m"><div class="mv">+49 mil</div><div class="ml">inscrições via WhatsApp</div></div>
+          <div class="m"><div class="mv">−23%</div><div class="ml">no custo de aquisição (CAC)</div></div>
+        </div>
+        <p class="cd">Jornada 100% conversacional do anúncio (Click-to-WhatsApp) à matrícula, com pagamento via PIX, conduzida por IA na plataforma Blip.</p>
+        <p class="csrc">Fonte: YDUQS + Blip, ciclo 2024–2025 (jornada Click-to-WhatsApp).</p>
+      </div>
+      <div class="case">
+        <div class="cli">Mercado Pago</div>
+        <div class="seg">Fintech · Venda e conversão</div>
+        <div class="big">2,4x</div>
+        <div class="bigl">na taxa de conversão com agentes de IA</div>
+        <div class="mrow">
+          <div class="m"><div class="mv">−82%</div><div class="ml">de transbordo ao atendimento humano</div></div>
+          <div class="m"><div class="mv">24/7</div><div class="ml">jornada conduzida por IA</div></div>
+        </div>
+        <p class="cd">Agentes de IA conduzindo a jornada de venda de ponta a ponta e reduzindo drasticamente a dependência do atendimento humano.</p>
+        <p class="csrc">Fonte: Blip id / Blip, 2025.</p>
+      </div>
+      <div class="case">
+        <div class="cli">Nespresso</div>
+        <div class="seg">Bens de consumo · Venda por WhatsApp</div>
+        <div class="big">57,6%</div>
+        <div class="bigl">de conversão de pagamento em compra efetivada</div>
+        <div class="mrow">
+          <div class="m"><div class="mv">72,9%</div><div class="ml">conversão no Natal 2022</div></div>
+          <div class="m"><div class="mv">63,9%</div><div class="ml">conversão na Gifting Friday 2022</div></div>
+        </div>
+        <p class="cd">Venda de cápsulas 100% automatizada no WhatsApp: catálogo de produtos, assistente virtual e notificações ativas conduzindo a compra de ponta a ponta.</p>
+        <p class="csrc">Fonte: Nespresso + Blip (jbanoticias.com.br).</p>
+      </div>
+    </div>
+    <p class="sec-foot-note reveal">O mesmo motor agêntico que já entrega esses resultados é o que conduz a venda consultiva da L'Oréal, aplicado ao contexto da Divisão de Produtos Profissionais.</p>
+  </div>
+</section>
+
+<!-- ================= CONTEXTO / MERCADO ================= -->
+<section class="section light-sec" id="contexto">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow dark">02 · A era conversacional</div>
+      <h2 class="section-title">O consumidor já compra <b>conversando.</b></h2>
+      <p class="lead">A decisão de beleza é consultiva por natureza: o cliente pergunta, compara, pede indicação. Esse comportamento migrou para o WhatsApp. O canal onde o consumidor tira dúvidas é o mesmo onde ele decide e paga. Falta colocar a venda profissional ali dentro, com inteligência.</p>
+    </div>
+
+    <div class="stat-grid reveal">
+      <div class="stat"><div class="v">99<small>%</small></div><div class="t">Dos brasileiros com smartphone têm o WhatsApp instalado</div><div class="src"><em>Panorama Mobile Time / Opinion Box, 2022</em></div></div>
+      <div class="stat"><div class="v">86<small>%</small></div><div class="t">Dos consumidores pagam mais por uma experiência de compra melhor</div><div class="src"><em>PwC — Experience is everything</em></div></div>
+      <div class="stat"><div class="v">80<small>%</small></div><div class="t">Desistem de uma compra quando precisam baixar um novo aplicativo</div><div class="src"><em>Panorama Mobile Time / Opinion Box, 2022</em></div></div>
+      <div class="stat"><div class="v">23–70<small>%</small></div><div class="t">De aumento de conversão ao usar agentes de IA em canais de venda online</div><div class="src"><em>Dashly — Chatbot statistics</em></div></div>
+      <div class="stat"><div class="v">35<small>%</small></div><div class="t">Mais engajamento em vendas com cadência ativa de comunicação</div><div class="src"><em>Twilio, 2023</em></div></div>
+      <div class="stat"><div class="v">79<small>%</small></div><div class="t">Consideram o WhatsApp o canal ideal para tirar dúvidas e pedir informações</div><div class="src"><em>Panorama Mobile Time / Opinion Box, 2022</em></div></div>
+    </div>
+
+    <p class="insight reveal"><b>O canal já é do consumidor.</b> A oportunidade da L'Oréal é transformar cada seller numa vitrine consultiva que vende sozinha ali dentro, sem app, sem atrito e sem depender do tempo do profissional.</p>
+  </div>
+</section>
+
+<!-- ================= OPORTUNIDADE ================= -->
+<section class="section dark-sec" id="oportunidade">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow gold">03 · A oportunidade na Divisão de Produtos Profissionais</div>
+      <h2 class="section-title">O ecossistema já existe. <span class="g">Falta escalar a venda.</span></h2>
+      <p class="lead">A L'Oréal Produtos Profissionais tem uma rede de sellers oficiais — salões, cabeleireiros e profissionais de beleza — que compram no <b style="color:#fff;font-weight:600">L'Oréal Partner Shop</b>, se formam no <b style="color:#fff;font-weight:600">L'Oréal Access</b> e revendem ao consumidor final. Mas essa revenda ao consumidor ainda é manual, sem inteligência e sem recorrência estruturada. É exatamente aí que a Blip entra.</p>
+    </div>
+    <div class="pain-grid reveal">
+      <div class="pain"><h4>Venda manual, sem escala</h4><p>O seller responde cada cliente pessoalmente. A venda depende do tempo e da memória do profissional — e cai fora do horário comercial.</p></div>
+      <div class="pain"><h4>Recomendação limitada</h4><p>Sem diagnóstico estruturado (tipo de cabelo, rotina, histórico), a indicação varia e o cross-sell de rotina completa se perde.</p></div>
+      <div class="pain"><h4>Sem recompra automática</h4><p>Produto de consumo recorrente, mas sem régua de reabastecimento. Quando o cliente lembra, muitas vezes já comprou em outro lugar.</p></div>
+      <div class="pain"><h4>Carrinho que esfria</h4><p>A conversa começa, o cliente some e ninguém retoma. Sem reengajamento ativo, a intenção de compra evapora.</p></div>
+      <div class="pain"><h4>Dois portais fora da rotina</h4><p>Pedido (Partner Shop) e formação (Access) vivem no navegador. O seller vive no WhatsApp — e nem sempre volta ao portal.</p></div>
+      <div class="pain"><h4>Sem dado de ponta a ponta</h4><p>O que o consumidor compra, pergunta e prefere não retroalimenta a próxima recomendação nem o sortimento do seller.</p></div>
+    </div>
+    <p class="sec-foot-note reveal">O desafio não é criar demanda do zero: é dar a cada seller da rede uma operação de venda consultiva, ativa e recorrente — no canal que o consumidor já usa e o seller já domina.</p>
+  </div>
+</section>
+
+<!-- ================= PROPOSTA / DOIS NÚMEROS ================= -->
+<section class="section light-sec" id="proposta" style="background:linear-gradient(180deg,#0B0F1C,#05070F);color:#fff">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">04 · A proposta</div>
+      <h2 class="section-title" style="color:#fff">Dois números. <b>Uma operação de venda</b> completa.</h2>
+      <p class="lead" style="color:var(--mut)">A arquitetura separa o que fala com o consumidor do que apoia o seller e conecta os dois numa mesma inteligência: o que o consumidor compra alimenta a recompra e o que o seller aprende no Access melhora a recomendação.</p>
+    </div>
+    <div class="duo reveal">
+      <div class="dcard a">
+        <div class="tagno"><span class="n">1</span> Número · Voltado ao consumidor</div>
+        <h3>Personal Shopper de IA</h3>
+        <div class="who">O agente que vende pelo seller</div>
+        <p class="d">Um agente de IA que recebe o consumidor, entende a necessidade, recomenda a rotina certa, faz cross e upsell e fecha o pedido com pagamento — tudo dentro da conversa, atribuído ao seller oficial que originou o cliente.</p>
+        <ul>
+          <li><span class="ck">✓</span><span><b>Acolhe e diagnostica</b> o consumidor (tipo de cabelo/pele, objetivo, rotina)</span></li>
+          <li><span class="ck">✓</span><span><b>Recomenda por perfil</b> com catálogo L'Oréal Professionnel, Kérastase e Redken</span></li>
+          <li><span class="ck">✓</span><span><b>Cross &amp; upsell consultivo</b> — monta rotina completa e kits</span></li>
+          <li><span class="ck">✓</span><span><b>Fecha com checkout</b> em webview, PIX e Blip Checkout, sem sair do WhatsApp</span></li>
+          <li><span class="ck">✓</span><span><b>Recompra ativa</b> pela régua de reabastecimento por consumo médio</span></li>
+        </ul>
+      </div>
+      <div class="dcard b">
+        <div class="tagno"><span class="n">2</span> Número · Voltado ao seller</div>
+        <h3>Central do Seller</h3>
+        <div class="who">Pedido e formação no mesmo canal</div>
+        <p class="d">Um segundo número que traz o ecossistema do seller para dentro do WhatsApp — embedando o L'Oréal Partner Shop (pedido e reabastecimento) e o L'Oréal Access (formação) no canal que o profissional já usa todos os dias.</p>
+        <ul>
+          <li><span class="ck">✓</span><span><b>Partner Shop no WhatsApp</b> — recompra em 1 clique, favoritos e status de pedido</span></li>
+          <li><span class="ck">✓</span><span><b>Reabastecimento automático</b> com lembrete ativo de reposição de estoque</span></li>
+          <li><span class="ck">✓</span><span><b>L'Oréal Access na conversa</b> — trilhas, webinars e técnicas via link/webview</span></li>
+          <li><span class="ck">✓</span><span><b>Onboarding do seller</b> guiado, do cadastro à primeira venda</span></li>
+          <li><span class="ck">✓</span><span><b>Central de conhecimento</b> treinada com catálogos, políticas e guias da marca</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sec-foot-note reveal" style="color:var(--mut-2)">Os dois números compartilham orquestrador, memória do cliente, catálogo e guardrails de LGPD — reaproveitando a mesma base a cada nova jornada.</p>
+  </div>
+</section>
+
+<!-- ================= PERSONAL SHOPPER — CASOS DE USO ================= -->
+<section class="section dark-sec" id="consumidor">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">05 · Personal Shopper · Consumidor final</div>
+      <h2 class="section-title">Do "oi" ao pedido pago, <b>sem sair da conversa.</b></h2>
+      <p class="lead">A jornada do consumidor final, conduzida por um agente que faz o papel de um vendedor consultivo: disponível 24/7 e sempre conduzindo à venda, com a rotina certa para cada perfil.</p>
+    </div>
+
+    <!-- UC1: Diagnóstico + recomendação -->
+    <div class="uc reveal" style="margin-top:70px">
+      <div>
+        <h3>Diagnóstico e <b>recomendação por perfil</b></h3>
+        <ul class="uc-list">
+          <li><span class="ic"></span><span><b>Quiz conversacional</b> de tipo de cabelo, objetivo e rotina — sem formulário, dentro do chat</span></li>
+          <li><span class="ic"></span><span><b>Recomendação personalizada</b> com o SKU certo por marca e necessidade</span></li>
+          <li><span class="ic"></span><span><b>Consultoria de uso</b> — como aplicar, frequência e resultado esperado</span></li>
+          <li><span class="ic"></span><span><b>Zero atrito</b>: nenhuma pergunta repetida, tudo lido pela memória do cliente</span></li>
+        </ul>
+        <div class="uc-kpis">
+          <div class="ukpi"><div class="v b">23–70%</div><div class="l">Ganho de conversão com IA em venda online <em>(Dashly)</em></div></div>
+          <div class="ukpi"><div class="v g">24/7</div><div class="l">Atendimento consultivo sem depender do horário do seller</div></div>
+        </div>
+        <p class="uc-src">Simulação ilustrativa para fins de proposta. Fontes de mercado citadas.</p>
+      </div>
+      <div class="phone-wrap">
+        <div>
+          <div class="phone">
+            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">Personal Shopper L'Oréal<small>por Salão Studio Ana · online</small></div></div>
+            <div class="wa-body">
+              <div class="bub in">Oi! Quero cuidar do meu cabelo, mas não sei por onde começar 😅</div>
+              <div class="bub out">Perfeito, vou te ajudar. Rapidinho: seu cabelo é mais…<div class="btnrow"><div class="wabtn">Liso</div><div class="wabtn">Ondulado / Cacheado</div><div class="wabtn">Com química / Loiro</div></div><div class="time">14:02</div></div>
+              <div class="bub in">Cacheado, e faço bastante prancha 🔥</div>
+              <div class="bub out">Entendi — cacheado com uso de calor pede reconstrução + proteção térmica. Montei sua rotina:<div class="card"><div class="ph">🧴</div><div class="cb"><div class="t">Rotina Cachos + Proteção · 3 itens</div><div class="p">Kérastase · a partir de R$ 289</div></div></div><div class="flowchip">⚙ Recomendação via WhatsApp Flow</div><div class="time">14:03</div></div>
+            </div>
+          </div>
+          <p class="mock-cap">Diagnóstico conversacional → recomendação de rotina</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- UC2: cross/upsell + checkout -->
+    <div class="uc rev reveal" style="margin-top:90px">
+      <div class="phone-wrap">
+        <div>
+          <div class="phone">
+            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">Personal Shopper L'Oréal<small>por Salão Studio Ana · online</small></div></div>
+            <div class="wa-body">
+              <div class="bub out">Quer fechar só o shampoo ou levar a rotina completa? Com a máscara, o resultado dura ~3x mais entre lavagens.<div class="btnrow"><div class="wabtn gold">✨ Rotina completa (3 itens)</div><div class="wabtn">Só o shampoo</div></div><div class="time">14:05</div></div>
+              <div class="bub in">Rotina completa!</div>
+              <div class="bub out">Ótima escolha 💛 Seu carrinho:<div class="card"><div class="cb"><div class="t">Shampoo + Máscara + Leave-in</div><div class="p">R$ 289,00 · em até 3x</div></div></div><div class="btnrow"><div class="wabtn pix">⚡ Pagar com PIX</div><div class="wabtn">Cartão · checkout seguro</div></div><div class="time">14:05</div></div>
+              <div class="bub in">Paguei no PIX ✅</div>
+              <div class="bub out">Pagamento confirmado! Pedido a caminho pelo Salão Studio Ana. Te aviso quando enviar 📦<div class="time">14:06</div></div>
+            </div>
+          </div>
+          <p class="mock-cap">Upsell consultivo → checkout com PIX na conversa</p>
+        </div>
+      </div>
+      <div>
+        <h3>Cross-sell, upsell e <b>checkout ponta a ponta</b></h3>
+        <ul class="uc-list">
+          <li><span class="ic"></span><span><b>Upsell consultivo</b> — sobe de item avulso para rotina completa com argumento de valor</span></li>
+          <li><span class="ic"></span><span><b>Cross-sell inteligente</b> — produtos que combinam com o que já foi recomendado</span></li>
+          <li><span class="ic"></span><span><b>Checkout na conversa</b> via webview, com <b>PIX</b> e <b>Blip Checkout</b></span></li>
+          <li><span class="ic"></span><span><b>Confirmação clara</b> e atribuição da venda ao seller de origem</span></li>
+        </ul>
+        <div class="uc-kpis">
+          <div class="ukpi"><div class="v g">Ticket ↑</div><div class="l">Rotina completa eleva o ticket médio vs. item avulso</div></div>
+          <div class="ukpi"><div class="v b">1 canal</div><div class="l">Descoberta, decisão e pagamento no mesmo lugar</div></div>
+        </div>
+        <p class="uc-src">Simulação ilustrativa. O checkout usa componentes nativos Meta + Blip Checkout.</p>
+      </div>
+    </div>
+
+    <!-- UC3: recompra ativa -->
+    <div class="uc reveal" style="margin-top:90px">
+      <div>
+        <h3>Recompra ativa e <b>recuperação de carrinho</b></h3>
+        <ul class="uc-list">
+          <li><span class="ic"></span><span><b>Régua de recompra</b> por consumo médio — a mensagem certa na hora de repor</span></li>
+          <li><span class="ic"></span><span><b>Recuperação de carrinho</b> — retoma quem esfriou, com o item já no ponto</span></li>
+          <li><span class="ic"></span><span><b>Notificação ativa</b> de lançamentos e ofertas para a base do seller</span></li>
+          <li><span class="ic"></span><span><b>Recorrência</b> que transforma venda única em relacionamento de LTV</span></li>
+        </ul>
+        <div class="uc-kpis">
+          <div class="ukpi"><div class="v b">~65%</div><div class="l">Abertura média de notificação ativa Blip <em>(até 94%)</em></div></div>
+          <div class="ukpi"><div class="v g">70–82%</div><div class="l">Dos carrinhos são abandonados no mercado <em>(Salescycle / E-commerce Radar)</em></div></div>
+        </div>
+        <p class="uc-src">Métricas de notificação ativa: benchmark Blip. Carrinho: fontes de mercado citadas.</p>
+      </div>
+      <div class="phone-wrap">
+        <div>
+          <div class="phone">
+            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">Personal Shopper L'Oréal<small>por Salão Studio Ana</small></div></div>
+            <div class="wa-body">
+              <div class="bub in" style="align-self:center;background:transparent;color:var(--mut-2);font-size:11px">— 32 dias depois —</div>
+              <div class="bub out">Oi, Marina 💛 Já faz ~5 semanas e seu shampoo deve estar acabando. Quer repor a rotina com 1 clique?<div class="btnrow"><div class="wabtn gold">🔁 Repor rotina (R$ 289)</div><div class="wabtn">Ver novidades</div></div><div class="time">10:14</div></div>
+              <div class="bub in">Quero repor! E queria testar aquele óleo finalizador</div>
+              <div class="bub out">Fechado 🙌 Adicionei o óleo finalizador — combina com sua rotina. Total R$ 338, PIX?<div class="btnrow"><div class="wabtn pix">⚡ Pagar com PIX</div></div><div class="time">10:15</div></div>
+            </div>
+          </div>
+          <p class="mock-cap">Régua de recompra ativa → cross-sell no reengajamento</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CENTRAL DO SELLER ================= -->
+<section class="section light-sec" id="seller">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow dark gold">06 · Central do Seller · Número dedicado</div>
+      <h2 class="section-title">Pedido e formação <b>onde o seller já vive.</b></h2>
+      <p class="lead">O segundo número traz o ecossistema do profissional para dentro do WhatsApp, reduzindo o atrito de voltar ao portal e mantendo o seller abastecido, formado e engajado com a marca.</p>
+    </div>
+
+    <div class="uc reveal" style="margin-top:70px">
+      <div>
+        <h3 style="color:#0C1220">Partner Shop no WhatsApp<span style="color:#0A4DE0"> — pedido e reabastecimento</span></h3>
+        <ul class="uc-list" style="color:#4B5568">
+          <li><span class="ic"></span><span style="color:#4B5568"><b style="color:#0C1220">Recompra em 1 clique</b> a partir de pedidos anteriores e listas de favoritos</span></li>
+          <li><span class="ic"></span><span style="color:#4B5568"><b style="color:#0C1220">Reabastecimento automático</b> com lembrete ativo de reposição</span></li>
+          <li><span class="ic"></span><span style="color:#4B5568"><b style="color:#0C1220">Status do pedido</b> — faturamento e envio notificados na conversa</span></li>
+          <li><span class="ic"></span><span style="color:#4B5568"><b style="color:#0C1220">Ofertas e lançamentos</b> das marcas L'Oréal Professionnel, Kérastase e Redken</span></li>
+        </ul>
+        <p class="uc-src" style="color:#8892A5">Funcionalidades espelham o L'Oréal Partner Shop, embedadas via webview e WhatsApp Flows.</p>
+      </div>
+      <div class="phone-wrap">
+        <div>
+          <div class="phone">
+            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">L'Oréal · Central do Seller<small>Partner Shop · online</small></div></div>
+            <div class="wa-body">
+              <div class="bub in">Preciso repor o estoque do salão</div>
+              <div class="bub out">Claro! Quer repetir seu último pedido ou abrir seus favoritos?<div class="btnrow"><div class="wabtn gold">🔁 Repetir último pedido</div><div class="wabtn gold">⭐ Meus favoritos</div><div class="wabtn">Ver lançamentos</div></div><div class="time">09:20</div></div>
+              <div class="bub in">Repetir o último</div>
+              <div class="bub out">Seu pedido recorrente:<div class="card"><div class="cb"><div class="t">12 itens · coloração + tratamento</div><div class="p">Reabastecimento mensal</div></div></div><div class="flowchip">⚙ Partner Shop via webview</div><div class="btnrow"><div class="wabtn gold">Confirmar pedido</div></div><div class="time">09:21</div></div>
+            </div>
+          </div>
+          <p class="mock-cap">Recompra do salão sem sair do WhatsApp</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="uc rev reveal" style="margin-top:90px">
+      <div class="phone-wrap">
+        <div>
+          <div class="phone">
+            <div class="wa-top"><span class="wa-back">‹</span><div class="wa-av">PS</div><div class="wa-name">L'Oréal · Central do Seller<small>Access · online</small></div></div>
+            <div class="wa-body">
+              <div class="bub out">Bom dia! 🎓 Novo módulo disponível no L'Oréal Access:<div class="card"><div class="ph">▶</div><div class="cb"><div class="t">Técnica de coloração 2026</div><div class="p">Webinar · 25 min</div></div></div><div class="btnrow"><div class="wabtn gold">Assistir agora</div><div class="wabtn">Minha trilha</div></div><div class="time">08:00</div></div>
+              <div class="bub in">Como precifico esse serviço no salão?</div>
+              <div class="bub out">Boa pergunta 👀 Tem um módulo de gestão e precificação na sua trilha. Também posso te enviar o guia de rentabilidade dos serviços icônicos.<div class="btnrow"><div class="wabtn gold">📈 Guia de rentabilidade</div></div><div class="time">08:01</div></div>
+            </div>
+          </div>
+          <p class="mock-cap">L'Oréal Access e conhecimento na conversa</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="color:#0C1220">L'Oréal Access na conversa<span style="color:#0A4DE0"> — formação e conhecimento</span></h3>
+        <ul class="uc-list" style="color:#4B5568">
+          <li><span class="ic"></span><span style="color:#4B5568"><b style="color:#0C1220">Trilhas e webinars</b> do Access entregues por link/webview no WhatsApp</span></li>
+          <li><span class="ic"></span><span style="color:#4B5568"><b style="color:#0C1220">Central de conhecimento</b> treinada com guias, políticas e técnicas da marca</span></li>
+          <li><span class="ic"></span><span style="color:#4B5568"><b style="color:#0C1220">Onboarding do seller</b> guiado, do cadastro à primeira venda</span></li>
+          <li><span class="ic"></span><span style="color:#4B5568"><b style="color:#0C1220">Gestão e rentabilidade</b> — conteúdo de negócio que aumenta a venda do salão</span></li>
+        </ul>
+        <p class="uc-src" style="color:#8892A5">Conteúdo do L'Oréal Access embedado; a IA da central pode ser treinada com material interno da marca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLIP STUDIO ================= -->
+<section class="section dark-sec" id="studio">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">07 · O diferencial Blip Studio</div>
+      <h2 class="section-title">O agente <b>opera os componentes nativos</b> do WhatsApp.</h2>
+      <p class="lead">O que separa uma boa conversa de uma venda é a capacidade de o agente manipular os componentes nativos do WhatsApp em tempo real: abrir menus, disparar flows, montar carrinho e conduzir o pagamento. É isso que o Blip Studio orquestra.</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat"><div class="ic">▤</div><h4>Menus &amp; botões controlados pelo agente</h4><p>O agente decide, a cada turno, <b>quais botões e listas</b> mostrar — adaptando a interface à intenção do cliente, sem menu fixo.</p></div>
+      <div class="feat"><div class="ic">⚙</div><h4>WhatsApp Flows dinâmicos</h4><p>Formulários e quizzes nativos disparados <b>no momento certo</b> — diagnóstico, coleta e configuração sem tirar o cliente da conversa.</p></div>
+      <div class="feat"><div class="ic">▦</div><h4>Carrossel &amp; catálogo nativo Meta</h4><p>Vitrine de produtos por perfil, com <b>catálogo integrado ao estoque</b> e recomendação por Next Best Offer.</p></div>
+      <div class="feat"><div class="ic">⚡</div><h4>Checkout, PIX &amp; Blip Checkout</h4><p>Pagamento <b>em webview dentro do WhatsApp</b> — PIX copia-e-cola, cartão e Blip Checkout, com confirmação clara antifraude.</p></div>
+      <div class="feat"><div class="ic">◈</div><h4>Orquestração de múltiplos agentes</h4><p>Acolhimento, diagnóstico, vendas, upsell e pós-venda como <b>agentes especializados</b> com memória compartilhada do cliente.</p></div>
+      <div class="feat"><div class="ic">🛡</div><h4>Guardrails, LGPD &amp; segurança</h4><p>ISO 27001, DPO e conformidade LGPD. Antifraude e <b>confirmações deliberadas</b> antes de fechar qualquer pedido.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARQUITETURA ================= -->
+<section class="section dark-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow gold">08 · A arquitetura agêntica</div>
+      <h2 class="section-title">A venda, <span class="g">ponta a ponta,</span> orquestrada no Studio.</h2>
+      <p class="lead">Leia da esquerda (entrada do consumidor) para a direita (pedido pago e recompra). Em cada estágio, o agente de IA acionado e os sistemas integrados. Uma camada compartilhada — orquestrador, memória, catálogo L'Oréal e guardrails de LGPD — atravessa toda a jornada.</p>
+    </div>
+  </div>
+  <div class="arch-wrap reveal">
+    <svg viewBox="0 0 1280 620" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Arquitetura agêntica da jornada de venda">
+      <defs>
+        <linearGradient id="row" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1426"/><stop offset="1" stop-color="#0A0F1E"/></linearGradient>
+        <linearGradient id="loBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9F1FC"/><stop offset="1" stop-color="#7FA8DC"/></linearGradient>
+        <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L6,4 L0,8 Z" fill="#1FB6FF"/></marker>
+      </defs>
+
+      <!-- stage headers -->
+      <text x="40" y="40" font-size="11" font-weight="700" letter-spacing="2" fill="#6C7795" font-family="Lexend">FLUXO DA VENDA · CONSUMIDOR FINAL →</text>
+
+      <!-- 5 columns -->
+      <!-- column template positions: x = 40, 288, 536, 784, 1032 ; width 224 -->
+      <!-- STAGE TOP CARDS (WhatsApp touchpoint) -->
+      <g font-family="Lexend">
+        <!-- col1 -->
+        <rect x="40" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.5"/>
+        <rect x="40" y="76" width="4" height="96" rx="2" fill="#0096FA"/>
+        <text x="60" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#1FB6FF">ETAPA 01</text>
+        <text x="60" y="118" font-size="14" font-weight="700" fill="#eaf4ff">Entrada</text>
+        <text x="60" y="138" font-size="10.5" font-weight="300" fill="#9fb8cc">Click-to-WhatsApp,</text>
+        <text x="60" y="153" font-size="10.5" font-weight="300" fill="#9fb8cc">QR do salão, direct</text>
+        <text x="60" y="172" font-size="9.5" font-weight="300" fill="#6C7795">lead atribuído ao seller</text>
+
+        <!-- col2 -->
+        <rect x="288" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.5"/>
+        <rect x="288" y="76" width="4" height="96" rx="2" fill="#0096FA"/>
+        <text x="308" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#1FB6FF">ETAPA 02</text>
+        <text x="308" y="118" font-size="14" font-weight="700" fill="#eaf4ff">Diagnóstico</text>
+        <text x="308" y="138" font-size="10.5" font-weight="300" fill="#9fb8cc">Quiz de perfil</text>
+        <text x="308" y="153" font-size="10.5" font-weight="300" fill="#9fb8cc">(cabelo, objetivo)</text>
+        <text x="308" y="172" font-size="9.5" font-weight="300" fill="#6C7795">WhatsApp Flow</text>
+
+        <!-- col3 -->
+        <rect x="536" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#0096FA" stroke-opacity="0.5"/>
+        <rect x="536" y="76" width="4" height="96" rx="2" fill="#0096FA"/>
+        <text x="556" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#1FB6FF">ETAPA 03</text>
+        <text x="556" y="118" font-size="14" font-weight="700" fill="#eaf4ff">Recomendação</text>
+        <text x="556" y="138" font-size="10.5" font-weight="300" fill="#9fb8cc">Rotina + cross/upsell</text>
+        <text x="556" y="153" font-size="10.5" font-weight="300" fill="#9fb8cc">carrossel · catálogo</text>
+        <text x="556" y="172" font-size="9.5" font-weight="300" fill="#6C7795">Next Best Offer</text>
+
+        <!-- col4 -->
+        <rect x="784" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#E9F1FC" stroke-opacity="0.6"/>
+        <rect x="784" y="76" width="4" height="96" rx="2" fill="url(#loBar)"/>
+        <text x="804" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#E9F1FC">ETAPA 04</text>
+        <text x="804" y="118" font-size="14" font-weight="700" fill="#eaf2ff">Fechamento</text>
+        <text x="804" y="138" font-size="10.5" font-weight="300" fill="#cfe0f5">Checkout webview</text>
+        <text x="804" y="153" font-size="10.5" font-weight="300" fill="#cfe0f5">PIX · Blip Checkout</text>
+        <text x="804" y="172" font-size="9.5" font-weight="300" fill="#7C93B5">confirmação antifraude</text>
+
+        <!-- col5 -->
+        <rect x="1032" y="64" width="224" height="120" rx="14" fill="url(#row)" stroke="#E9F1FC" stroke-opacity="0.6"/>
+        <rect x="1032" y="76" width="4" height="96" rx="2" fill="url(#loBar)"/>
+        <text x="1052" y="94" font-size="10" font-weight="700" letter-spacing="1" fill="#E9F1FC">ETAPA 05</text>
+        <text x="1052" y="118" font-size="14" font-weight="700" fill="#eaf2ff">Pós-venda</text>
+        <text x="1052" y="138" font-size="10.5" font-weight="300" fill="#cfe0f5">Status · recompra</text>
+        <text x="1052" y="153" font-size="10.5" font-weight="300" fill="#cfe0f5">régua ativa · LTV</text>
+        <text x="1052" y="172" font-size="9.5" font-weight="300" fill="#7C93B5">reengajamento</text>
+      </g>
+
+      <!-- horizontal arrows between top cards -->
+      <line x1="264" y1="124" x2="288" y2="124" stroke="#1FB6FF" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#ar)"/>
+      <line x1="512" y1="124" x2="536" y2="124" stroke="#1FB6FF" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#ar)"/>
+      <line x1="760" y1="124" x2="784" y2="124" stroke="#1FB6FF" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#ar)"/>
+      <line x1="1008" y1="124" x2="1032" y2="124" stroke="#1FB6FF" stroke-width="1.4" stroke-opacity="0.5" marker-end="url(#ar)"/>
+
+      <!-- vertical arrows to agents -->
+      <line x1="152" y1="184" x2="152" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+      <line x1="400" y1="184" x2="400" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+      <line x1="648" y1="184" x2="648" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+      <line x1="896" y1="184" x2="896" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+      <line x1="1144" y1="184" x2="1144" y2="212" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+
+      <!-- AGENT ROW -->
+      <g font-family="Lexend">
+        <rect x="40" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#1FB6FF" stroke-opacity="0.4"/>
+        <circle cx="72" cy="258" r="9" fill="#0096FA"/><text x="94" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#1FB6FF">BLIP STUDIO</text><text x="94" y="264" font-size="12" font-weight="700" fill="#fff">Agente de Acolhimento</text><text x="94" y="280" font-size="9" font-weight="300" fill="#6C7795">reconhece e contextualiza</text>
+
+        <rect x="288" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#1FB6FF" stroke-opacity="0.4"/>
+        <circle cx="320" cy="258" r="9" fill="#0096FA"/><text x="342" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#1FB6FF">BLIP STUDIO</text><text x="342" y="264" font-size="12" font-weight="700" fill="#fff">Agente de Diagnóstico</text><text x="342" y="280" font-size="9" font-weight="300" fill="#6C7795">lê perfil e necessidade</text>
+
+        <rect x="536" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#1FB6FF" stroke-opacity="0.4"/>
+        <circle cx="568" cy="258" r="9" fill="#0096FA"/><text x="590" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#1FB6FF">BLIP STUDIO</text><text x="590" y="264" font-size="12" font-weight="700" fill="#fff">Vendas + Upsell</text><text x="590" y="280" font-size="9" font-weight="300" fill="#6C7795">monta rotina, eleva ticket</text>
+
+        <rect x="784" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#E9F1FC" stroke-opacity="0.45"/>
+        <circle cx="816" cy="258" r="9" fill="#7FA8DC"/><text x="838" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#E9F1FC">BLIP STUDIO</text><text x="838" y="264" font-size="12" font-weight="700" fill="#fff">Agente de Fechamento</text><text x="838" y="280" font-size="9" font-weight="300" fill="#7C93B5">checkout e antifraude</text>
+
+        <rect x="1032" y="212" width="224" height="92" rx="13" fill="#0E1426" stroke="#E9F1FC" stroke-opacity="0.45"/>
+        <circle cx="1064" cy="258" r="9" fill="#7FA8DC"/><text x="1086" y="248" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#E9F1FC">BLIP STUDIO</text><text x="1086" y="264" font-size="12" font-weight="700" fill="#fff">Agente de Pós-venda</text><text x="1086" y="280" font-size="9" font-weight="300" fill="#7C93B5">recompra e reengajamento</text>
+      </g>
+
+      <!-- vertical arrows to integrations -->
+      <line x1="152" y1="304" x2="152" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+      <line x1="400" y1="304" x2="400" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+      <line x1="648" y1="304" x2="648" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+      <line x1="896" y1="304" x2="896" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+      <line x1="1144" y1="304" x2="1144" y2="332" stroke="#1FB6FF" stroke-width="1.3" stroke-opacity="0.4" marker-end="url(#ar)"/>
+
+      <!-- INTEGRATION ROW -->
+      <g font-family="Lexend">
+        <rect x="40" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
+        <rect x="56" y="345" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="70" cy="357" r="3" fill="#1FB6FF"/><text x="82" y="361" font-size="10" font-weight="500" fill="#cdd9f0">Entry points · CTWA</text>
+        <rect x="56" y="376" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="70" cy="388" r="3" fill="#1FB6FF"/><text x="82" y="392" font-size="10" font-weight="500" fill="#cdd9f0">Atribuição ao seller</text>
+
+        <rect x="288" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
+        <rect x="304" y="345" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="318" cy="357" r="3" fill="#1FB6FF"/><text x="330" y="361" font-size="10" font-weight="500" fill="#cdd9f0">WhatsApp Flows</text>
+        <rect x="304" y="376" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="318" cy="388" r="3" fill="#1FB6FF"/><text x="330" y="392" font-size="10" font-weight="500" fill="#cdd9f0">Memória do cliente</text>
+
+        <rect x="536" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
+        <rect x="552" y="345" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="566" cy="357" r="3" fill="#1FB6FF"/><text x="578" y="361" font-size="10" font-weight="500" fill="#cdd9f0">Catálogo · estoque</text>
+        <rect x="552" y="376" width="192" height="24" rx="7" fill="rgba(0,150,250,.07)" stroke="rgba(0,150,250,.28)"/><circle cx="566" cy="388" r="3" fill="#1FB6FF"/><text x="578" y="392" font-size="10" font-weight="500" fill="#cdd9f0">Carrossel · listas</text>
+
+        <rect x="784" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
+        <rect x="800" y="345" width="192" height="24" rx="7" fill="rgba(127,168,220,.08)" stroke="rgba(127,168,220,.3)"/><circle cx="814" cy="357" r="3" fill="#E9F1FC"/><text x="826" y="361" font-size="10" font-weight="500" fill="#dce9fb">PIX · Blip Checkout</text>
+        <rect x="800" y="376" width="192" height="24" rx="7" fill="rgba(127,168,220,.08)" stroke="rgba(127,168,220,.3)"/><circle cx="814" cy="388" r="3" fill="#E9F1FC"/><text x="826" y="392" font-size="10" font-weight="500" fill="#dce9fb">Antifraude</text>
+
+        <rect x="1032" y="332" width="224" height="88" rx="13" fill="url(#row)" stroke="rgba(255,255,255,.1)"/>
+        <rect x="1048" y="345" width="192" height="24" rx="7" fill="rgba(127,168,220,.08)" stroke="rgba(127,168,220,.3)"/><circle cx="1062" cy="357" r="3" fill="#E9F1FC"/><text x="1074" y="361" font-size="10" font-weight="500" fill="#dce9fb">Notificação ativa</text>
+        <rect x="1048" y="376" width="192" height="24" rx="7" fill="rgba(127,168,220,.08)" stroke="rgba(127,168,220,.3)"/><circle cx="1062" cy="388" r="3" fill="#E9F1FC"/><text x="1074" y="392" font-size="10" font-weight="500" fill="#dce9fb">Régua de recompra</text>
+      </g>
+
+      <!-- SHARED LAYER -->
+      <rect x="40" y="452" width="1216" height="128" rx="16" fill="#080C18" stroke="rgba(255,255,255,.08)"/>
+      <text x="64" y="484" font-size="11" font-weight="700" letter-spacing="2" fill="#6C7795" font-family="Lexend">CAMADA COMPARTILHADA · BLIP STUDIO</text>
+      <g font-family="Lexend">
+        <rect x="64" y="500" width="280" height="58" rx="11" fill="#0E1426" stroke="rgba(31,182,255,.28)"/><text x="84" y="524" font-size="12.5" font-weight="700" fill="#fff">Orquestrador de agentes</text><text x="84" y="542" font-size="9.5" font-weight="300" fill="#6C7795">roteia intenção entre os agentes de IA</text>
+
+        <rect x="360" y="500" width="280" height="58" rx="11" fill="#0E1426" stroke="rgba(31,182,255,.28)"/><text x="380" y="524" font-size="12.5" font-weight="700" fill="#fff">Memória &amp; perfil do cliente</text><text x="380" y="542" font-size="9.5" font-weight="300" fill="#6C7795">histórico, rotina e recompra</text>
+
+        <rect x="656" y="500" width="280" height="58" rx="11" fill="#0E1426" stroke="rgba(127,168,220,.3)"/><text x="676" y="524" font-size="12.5" font-weight="700" fill="#fff">Catálogo L'Oréal &amp; sellers</text><text x="676" y="542" font-size="9.5" font-weight="300" fill="#7C93B5">Professionnel · Kérastase · Redken</text>
+
+        <rect x="952" y="500" width="280" height="58" rx="11" fill="#0E1426" stroke="rgba(127,168,220,.3)"/><text x="972" y="524" font-size="12.5" font-weight="700" fill="#fff">Guardrails &amp; LGPD</text><text x="972" y="542" font-size="9.5" font-weight="300" fill="#7C93B5">ISO 27001 · DPO · antifraude</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= GROWTH ================= -->
+<section class="section light-sec" id="growth" style="background:linear-gradient(180deg,#05070F,#0B0F1C);color:#fff">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow gold">09 · Alavancas de crescimento</div>
+      <h2 class="section-title" style="color:#fff">Alavancas de crescimento <span class="g">para a rede de sellers.</span></h2>
+      <p class="lead" style="color:var(--mut)">Além da jornada principal de venda, o modelo abre alavancas de crescimento que aumentam recorrência, ticket e escala em toda a rede. As seis abaixo compõem a evolução natural do projeto.</p>
+    </div>
+    <div class="growth-grid reveal">
+      <div class="grw"><div class="gn">01</div><h4>Atribuição de venda ao seller</h4><p>Cada consumidor entra vinculado ao seller que o originou (QR do salão, link, CTWA). A venda — e a comissão — ficam <b>rastreadas por seller</b>, criando incentivo real para a rede promover o canal.</p><span class="lever">Alavanca · Engajamento da rede</span></div>
+      <div class="grw"><div class="gn">02</div><h4>Vitrine white-label por seller</h4><p>O mesmo motor, personalizado por salão: nome, tom e sortimento. Cada seller sente que tem <b>sua própria loja conversacional</b> — e a L'Oréal ganha escala sem multiplicar operação.</p><span class="lever">Alavanca · Escala da rede</span></div>
+      <div class="grw"><div class="gn">03</div><h4>Régua de recompra por consumo médio</h4><p>Produto recorrente pede recorrência ativa. A régua calcula quando o item acaba e <b>reabre a venda no momento certo</b> — o maior multiplicador de LTV do modelo.</p><span class="lever">Alavanca · Recorrência &amp; LTV</span></div>
+      <div class="grw"><div class="gn">04</div><h4>Next Best Offer com dado de ponta a ponta</h4><p>O que o consumidor pergunta, compra e devolve retroalimenta a recomendação e o sortimento. A cada ciclo, a <b>oferta fica mais certeira</b> — e o cross-sell, mais natural.</p><span class="lever">Alavanca · Conversão</span></div>
+      <div class="grw"><div class="gn">05</div><h4>Ativação da base &amp; recuperação de carrinho</h4><p>Notificação ativa (65% de abertura média Blip) para lançamentos, ofertas e <b>carrinhos abandonados</b> — reabrindo receita que hoje simplesmente esfria.</p><span class="lever">Alavanca · Receita reativada</span></div>
+      <div class="grw"><div class="gn">06</div><h4>Gamificação do seller via Access</h4><p>Trilhas, selos e metas conectam formação (Access) a performance de venda. <b>Seller mais formado vende mais</b> — e o canal mede e recompensa isso.</p><span class="lever">Alavanca · Produtividade da rede</span></div>
+    </div>
+    <p class="sec-foot-note reveal" style="color:var(--mut-2)">Priorização sugerida: começar por recorrência (03) e atribuição (01) no MVP — são as alavancas que provam receita mais rápido — e evoluir para white-label (02) e gamificação (06) na expansão.</p>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="section dark-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow gold">10 · Roadmap</div>
+      <h2 class="section-title">Da venda no ar à <span class="g">rede toda operando.</span></h2>
+      <p class="lead">MVP focado em provar a venda ponta a ponta do consumidor com um grupo de sellers. Central do Seller e alavancas de growth entram como evolução, reaproveitando a mesma base.</p>
+    </div>
+    <div class="road reveal">
+      <div class="rd"><div class="dot">01</div><div class="c"><div class="ph">Fase 1 · Destrave</div><h4>Escopo, dados e integrações</h4><p>Alinhamento com os times de produto e tecnologia da L'Oréal: catálogo, estoque, atribuição de seller, meios de pagamento (PIX / Blip Checkout) e requisitos de LGPD. Definição do número e do grupo piloto de sellers.</p></div></div>
+      <div class="rd"><div class="dot">02</div><div class="c"><div class="ph">Fase 2 · Desenho agêntico</div><h4>Jornada do Personal Shopper no Studio</h4><p>Modelagem dos agentes (Acolhimento, Diagnóstico, Vendas/Upsell, Fechamento), WhatsApp Flows do quiz de perfil, carrossel de catálogo, checkout em webview e a régua de recompra. Estado da arte da venda consultiva feita direto pela Blip.</p></div></div>
+      <div class="rd"><div class="dot">03</div><div class="c"><div class="ph">Fase 3 · Go-Live do MVP</div><h4>Venda ponta a ponta no ar</h4><p>Ativação do Personal Shopper com o grupo piloto — da entrada do consumidor ao pedido pago, com cross/upsell e atribuição ao seller. Medição de conversão, ticket e recompra como prova de valor.</p></div></div>
+      <div class="rd"><div class="dot">04</div><div class="c"><div class="ph">Fase 4 · Central do Seller</div><h4>Partner Shop + Access no WhatsApp</h4><p>Segundo número para os sellers: recompra e reabastecimento (Partner Shop) e trilhas/formação (Access) embedados na conversa, com onboarding guiado e central de conhecimento treinada com material da marca.</p></div></div>
+      <div class="rd"><div class="dot">05</div><div class="c"><div class="ph">Fase 5 · Growth &amp; escala</div><h4>White-label, gamificação e rede</h4><p>Expansão das alavancas de growth: vitrine white-label por seller, Next Best Offer com dado de ponta a ponta, gamificação via Access e escala para toda a rede de sellers oficiais.</p></div></div>
+    </div>
+    <p class="sec-foot-note reveal">Cada fase reaproveita a base da anterior — agentes, integrações, catálogo e memória — reduzindo o esforço a cada expansão. O ponto de partida é vender; o destino é uma plataforma conversacional para toda a rede L'Oréal.</p>
+  </div>
+</section>
+
+<!-- ================= FECHAMENTO ================= -->
+<section class="close-sec">
+  <div class="wrap">
+    <div class="reveal in">
+      <div class="eyebrow gold" style="justify-content:center">Blip × L'Oréal Produtos Profissionais</div>
+      <h2 style="margin-top:24px">Obrigado.<br><span class="grad">Vamos construir juntos.</span></h2>
+      <p>Uma personal shopper de IA para cada seller, e o ecossistema do profissional dentro do WhatsApp — a venda consultiva da L'Oréal, ponta a ponta, direto pela Blip.</p>
+      <div class="close-logos">
+        <span class="brand"><span class="dot"></span>blip</span>
+        <span class="nav-x">×</span>
+        <span class="nav-lo" style="font-size:20px">L'Oréal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl"><span class="brand"><span class="dot"></span> blip</span> <span style="color:var(--mut-2);font-weight:300">×</span> <span style="color:var(--lo-soft)">L'Oréal Produtos Profissionais</span></div>
+    <p>Proposta consultiva — Personal Shopper de IA &amp; Central do Seller · Venda ponta a ponta no WhatsApp</p>
+    <p style="margin-top:6px;font-size:11.5px">Documento Blip. Estatísticas de mercado e cases com fontes citadas ao longo do material. Mockups ilustrativos para fins de proposta.</p>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>40)});
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+
+</script>
+</body>
+</html>
